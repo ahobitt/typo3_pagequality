@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0" xmlns:t3="http://typo3.org/schemas/xliff">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-09-23T00:00:00Z" product-name="ue_pagequality">
+    <header/>
+    <body>
+      <trans-unit id="palette.uePageQuality">
+        <source>Page quality</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_uepagequality_focus_keyphrase">
+        <source>Main topic</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_uepagequality_focus_keyphrase.description">
+        <source>What this page is about, in the words a visitor would search for, e.g. &quot;Study teaching in Erfurt&quot;. Checked against title, description, headline and introduction.</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_uepagequality_cornerstone">
+        <source>Key page</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_uepagequality_cornerstone.description">
+        <source>One of the pages that carry the site, e.g. a degree programme overview. Key pages are expected to have a main topic.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

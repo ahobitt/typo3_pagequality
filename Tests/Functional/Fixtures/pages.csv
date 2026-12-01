@@ -1,0 +1,12 @@
+"pages",,,,,,,,,,,
+,"uid","pid","title","doktype","hidden","starttime","endtime","fe_group","extendToSubpages","slug","is_siteroot"
+,1,0,"Startseite",1,0,0,0,"",0,"/",1
+,2,1,"Versteckter Entwurf",1,1,0,0,"",0,"/entwurf",0
+,3,1,"Kuenftig sichtbar",1,0,4102444800,0,"",0,"/kuenftig",0
+,4,1,"Geschuetzter Bereich",1,0,0,0,"-2",1,"/intern",0
+,5,4,"Unterseite ohne eigene Gruppe",1,0,0,0,"",0,"/intern/unterseite",0
+,6,1,"Bereich startet spaeter",1,0,4102444800,0,"",1,"/bereich",0
+,7,6,"Unterseite ohne Zeitangabe",1,0,0,0,"",0,"/bereich/unterseite",0
+,8,1,"Bereich A",1,0,0,0,"5",1,"/a",0
+,9,8,"Bereich B",1,0,0,0,"7",1,"/a/b",0
+,10,9,"Seite C",1,0,0,0,"",0,"/a/b/c",0

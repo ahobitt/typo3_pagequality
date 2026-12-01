@@ -1,0 +1,64 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    How the page would appear in a search result.
+
+    Truncation happens in CSS, not by counting characters: search engines cut
+    by pixel width, and "WWW" and "iii" have the same length but very different
+    widths. A box in the result's width and font lets the browser do the
+    measuring. Screen readers still get the full text.
+-->
+<section class="ue-pagequality-serp" aria-labelledby="ue-pagequality-serp-heading">
+    <h3 id="ue-pagequality-serp-heading" class="ue-pagequality-serp__heading">
+        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:serp.heading" />
+    </h3>
+
+    <f:if condition="{snippet}">
+        <f:then>
+            <div class="ue-pagequality-serp__result">
+                <div class="ue-pagequality-serp__source">
+                    <span class="ue-pagequality-serp__favicon" aria-hidden="true">{snippet.initial}</span>
+                    <span class="ue-pagequality-serp__source-text">
+                        <span class="ue-pagequality-serp__site">{snippet.siteName}</span>
+                        <span class="ue-pagequality-serp__url">{snippet.displayUrl}</span>
+                    </span>
+                </div>
+
+                <p class="ue-pagequality-serp__title">
+                    <f:if condition="{snippet.title}">
+                        <f:then>{snippet.title}</f:then>
+                        <f:else>
+                            <span class="ue-pagequality-serp__missing">
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:serp.noTitle" />
+                            </span>
+                        </f:else>
+                    </f:if>
+                </p>
+
+                <f:if condition="{snippet.hasDescription}">
+                    <f:then>
+                        <p class="ue-pagequality-serp__description">{snippet.description}</p>
+                    </f:then>
+                    <f:else>
+                        <!--
+                            Without a meta description the search engine picks a
+                            passage itself. Showing a likely one, clearly marked,
+                            says more than an empty line would.
+                        -->
+                        <p class="ue-pagequality-serp__description ue-pagequality-serp__description--fallback">
+                            {snippet.fallbackDescription}
+                        </p>
+                        <p class="ue-pagequality-serp__hint">
+                            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:serp.noDescription" />
+                        </p>
+                    </f:else>
+                </f:if>
+            </div>
+        </f:then>
+        <f:else>
+            <p class="ue-pagequality-serp__hint">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:serp.notAvailable" />
+            </p>
+        </f:else>
+    </f:if>
+</section>
+</html>

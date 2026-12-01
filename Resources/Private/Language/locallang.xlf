@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0" xmlns:t3="http://typo3.org/schemas/xliff">
+  <file source-language="en" datatype="plaintext" original="messages" date="2026-09-18T00:00:00Z" product-name="ue_pagequality">
+    <header/>
+    <body>
+      <trans-unit id="dimension.seo">
+        <source>Findability (SEO)</source>
+      </trans-unit>
+      <trans-unit id="dimension.geo">
+        <source>Citability (GEO)</source>
+      </trans-unit>
+      <trans-unit id="dimension.accessibility">
+        <source>Accessibility</source>
+      </trans-unit>
+      <trans-unit id="check.failed">
+        <source>This check could not be evaluated.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.title">
+        <source>Page title</source>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.help">
+        <source>The title is the headline of every search result. Overlong titles are truncated, very short ones waste the slot.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.missing">
+        <source>The page has no title.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.tooShort">
+        <source>The title is only %s characters long, at least %s are recommended.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.tooLong">
+        <source>The title is %s characters long and will be truncated after about %s.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.ok">
+        <source>The title has a good length (%s characters).</source>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.title">
+        <source>Meta description</source>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.help">
+        <source>The description decides whether a search result gets clicked. Without one the search engine cuts an excerpt itself.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.missing">
+        <source>The page has no meta description.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.tooShort">
+        <source>The description is only %s characters long, at least %s are recommended.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.tooLong">
+        <source>The description is %s characters long and will be truncated after about %s.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.ok">
+        <source>The description has a good length (%s characters).</source>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.title">
+        <source>Main heading</source>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.help">
+        <source>Exactly one first level heading states what the page is about, for search engines and for screen reader navigation alike.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.ok">
+        <source>The page has exactly one first level heading.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.missing">
+        <source>The page has no first level heading.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.multiple">
+        <source>The page has %s first level headings, exactly one is expected.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.title">
+        <source>Canonical link</source>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.help">
+        <source>A canonical link pointing elsewhere removes the page from the index. This usually happens by accident when pages are copied.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.missing">
+        <source>The page has no canonical link.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.foreign">
+        <source>The canonical link points to another address (%s), so this page will not be indexed.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.ok">
+        <source>The canonical link points to this page.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.title">
+        <source>Structured data</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.help">
+        <source>Structured data tells a machine what kind of thing a page describes. For a university, Course, Event, Person and EducationalOrganization are the relevant types.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.missing">
+        <source>The page contains no structured data.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.invalid">
+        <source>The page contains structured data that is not valid JSON.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.untyped">
+        <source>The structured data carries no type.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.ok">
+        <source>Structured data of type %s found.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.title">
+        <source>Answer in the first paragraph</source>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.help">
+        <source>Generative engines read a page in chunks and quote the passage answering the question. A first paragraph that answers its own headline is far more likely to be quoted correctly.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.missing">
+        <source>The content area has no introductory paragraph.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.tooShort">
+        <source>The first paragraph is very short (%s characters) and hardly answers the headline.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.tooLong">
+        <source>The first paragraph is %s characters long, under %s it works better as a quotable answer.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.ok">
+        <source>The first paragraph is a usable answer (%s characters).</source>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.title">
+        <source>Naming the subject</source>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.help">
+        <source>When a page is split into chunks the opening sentence loses its context. &quot;Hier finden Sie ...&quot; says nothing once the headline is gone.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.notApplicable">
+        <source>No introductory paragraph to evaluate.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.deictic">
+        <source>The first paragraph refers to the page instead of naming its subject: &quot;%s&quot;</source>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.ok">
+        <source>The first paragraph names its subject.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.title">
+        <source>Content in PDF only</source>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.help">
+        <source>A page consisting of a headline and a PDF link is unusable for crawlers and screen readers alike, and an untagged PDF fails accessibility requirements outright.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.notApplicable">
+        <source>The page links no documents.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.offloaded">
+        <source>The page links %s document(s) but contains only %s characters of its own text.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.many">
+        <source>The page links %s documents. Check whether the key information belongs on the page itself.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.ok">
+        <source>The page has its own text next to the %s linked document(s).</source>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.title">
+        <source>Date of last change</source>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.help">
+        <source>Answer engines weigh recency heavily, and for deadline-driven content readers need the date just as much.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.ok">
+        <source>The page carries a machine readable date.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.missing">
+        <source>The page carries no machine readable date of last change.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.title">
+        <source>Heading outline</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.help">
+        <source>Screen reader users navigate by heading outline. A skipped level breaks that outline (WCAG 1.3.1).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.noHeadings">
+        <source>The page has no headings at all.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.skipped">
+        <source>The outline jumps from %s to %s at &quot;%s&quot;.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.ok">
+        <source>The outline is complete (%s headings).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.title">
+        <source>Image alternative texts</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.help">
+        <source>A missing and an empty alt attribute mean different things: the empty one marks an image as decorative, which is a valid editorial decision. Only the absent attribute is a defect.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.notApplicable">
+        <source>The content area contains no images.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.missing">
+        <source>%s image(s) have no alt attribute: %s</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.ok">
+        <source>All %s images carry a text alternative.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.title">
+        <source>Link texts</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.help">
+        <source>Screen readers can list all links of a page out of context. &quot;Hier&quot; and &quot;mehr&quot; are useless in such a list (WCAG 2.4.4).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.notApplicable">
+        <source>The content area contains no links.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.empty">
+        <source>%s link(s) have no readable text.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.generic">
+        <source>%s link(s) use a generic text: %s</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.ok">
+        <source>All %s links have a meaningful text.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.title">
+        <source>Page language</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.help">
+        <source>Without a language attribute a screen reader reads German text with an English voice (WCAG 3.1.1).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.missing">
+        <source>The document carries no language attribute.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.invalid">
+        <source>The language attribute &quot;%s&quot; is not a valid language tag.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.ok">
+        <source>The document language is set to &quot;%s&quot;.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.title">
+        <source>Table headers</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.help">
+        <source>A data table without header cells cannot be read row by row with assistive technology (WCAG 1.3.1).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.notApplicable">
+        <source>The content area contains no tables.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.missing">
+        <source>%s of %s table(s) have no header cells.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.ok">
+        <source>All %s tables have header cells.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.title">
+        <source>Frame titles</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.help">
+        <source>Embedded frames need a title so assistive technology can announce what they contain (WCAG 4.1.2).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.notApplicable">
+        <source>The page embeds no frames.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.missing">
+        <source>%s embedded frame(s) have no title.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.ok">
+        <source>All %s embedded frames have a title.</source>
+      </trans-unit>
+      <trans-unit id="module.noPageSelected">
+        <source>Please select a page in the page tree.</source>
+      </trans-unit>
+      <trans-unit id="module.analyse">
+        <source>Analyse now</source>
+      </trans-unit>
+      <trans-unit id="module.reanalyse">
+        <source>Analyse again</source>
+      </trans-unit>
+      <trans-unit id="module.stale">
+        <source>This report was created before the last change to the page.</source>
+      </trans-unit>
+      <trans-unit id="module.analysedAt">
+        <source>Last analysed: %s</source>
+      </trans-unit>
+      <trans-unit id="module.problems">
+        <source>%s problems</source>
+      </trans-unit>
+      <trans-unit id="module.notices">
+        <source>%s notices</source>
+      </trans-unit>
+      <trans-unit id="module.edit">
+        <source>Fix this</source>
+      </trans-unit>
+      <trans-unit id="module.suggestDescription">
+        <source>Suggest a description</source>
+      </trans-unit>
+      <trans-unit id="module.suggestionHint">
+        <source>Suggestions come from the configured AI service and are not saved automatically. Please check before use.</source>
+      </trans-unit>
+      <trans-unit id="module.error">
+        <source>The page could not be analysed: %s</source>
+      </trans-unit>
+      <trans-unit id="module.score">
+        <source>Score</source>
+      </trans-unit>
+      <trans-unit id="severity.ok">
+        <source>OK</source>
+      </trans-unit>
+      <trans-unit id="severity.notice">
+        <source>Notice</source>
+      </trans-unit>
+      <trans-unit id="severity.problem">
+        <source>Problem</source>
+      </trans-unit>
+      <trans-unit id="severity.notApplicable">
+        <source>Not applicable</source>
+      </trans-unit>
+      <trans-unit id="module.why">
+        <source>Why does this matter?</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.title">
+        <source>Structured data matches the visible page</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.help">
+        <source>A wrong machine readable date is worse than a missing one: an answer engine will state it confidently, and nobody proof-reads JSON-LD. Every date in the structured data therefore has to appear in the visible text. The other way round is fine - the text may mention further dates without all of them needing markup.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.notApplicable">
+        <source>The structured data contains no dates to verify.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.ok">
+        <source>All %s structured dates also appear in the visible text.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.contradiction">
+        <source>The structured data states %s, but the visible text gives a different date (%s). One of the two is wrong.</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.notVisible">
+        <source>The structured data states %s, but that date appears nowhere on the page.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.title">
+        <source>Broken links</source>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.help">
+        <source>Read from EXT:linkvalidator rather than checked again, so external servers are not crawled twice. A study regulation linking into the void is the worst thing a university page can do.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.notInstalled">
+        <source>EXT:linkvalidator is not installed, so links cannot be verified.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.notChecked">
+        <source>EXT:linkvalidator has not produced any results yet. Has the scheduler task run?</source>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.ok">
+        <source>No broken links reported for this page.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.broken">
+        <source>%s broken link(s) on this page: %s</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.title">
+        <source>Comprehensibility</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.help">
+        <source>Scored with the Amstad adaptation of Flesch Reading Ease, which is calibrated for German. For a public body this is not a ranking question: BITV 2.0 requires content to be understandable, and a text nobody can follow excludes people just as effectively as a missing alt text.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.tooShort">
+        <source>Too little running text to judge.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.ok">
+        <source>The text reads easily (score %s of 100).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.demanding">
+        <source>The text is demanding (score %s of 100). Shorter sentences and fewer compound nouns would help.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.hard">
+        <source>The text is hard to follow (score %s of 100).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.title">
+        <source>Sentence length</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.help">
+        <source>Sentence length is the one lever that reliably moves German administrative prose in the right direction. Below 16 words on average reads comfortably; above 20 most readers lose the thread.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.tooShort">
+        <source>Too little running text to judge.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.ok">
+        <source>Sentences average %s words.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.borderline">
+        <source>Sentences average %s words, which is at the upper limit.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.someLong">
+        <source>%s sentence(s) are very long. The longest has %s words: &quot;%s&quot;</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.tooLong">
+        <source>Sentences average %s words. The longest has %s words: &quot;%s&quot;</source>
+      </trans-unit>
+      <trans-unit id="module.previewNotice">
+        <source>This page is not publicly visible yet. The preview was analysed.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.mismatch">
+        <source>The document declares &quot;%s&quot; although the site configuration promises &quot;%s&quot; for this page.</source>
+      </trans-unit>
+      <trans-unit id="severity.error">
+        <source>Check failed</source>
+      </trans-unit>
+      <trans-unit id="module.scoreIncomplete">
+        <source>Not fully measurable</source>
+      </trans-unit>
+      <trans-unit id="js.analysing">
+        <source>Fetching and checking the page …</source>
+      </trans-unit>
+      <trans-unit id="js.analysisFailed">
+        <source>The page could not be analysed.</source>
+      </trans-unit>
+      <trans-unit id="js.loading">
+        <source>Generating suggestions…</source>
+      </trans-unit>
+      <trans-unit id="js.rateLimit">
+        <source>Request limit reached. Please try again later.</source>
+      </trans-unit>
+      <trans-unit id="js.unavailable">
+        <source>The suggestion service is not reachable right now.</source>
+      </trans-unit>
+      <trans-unit id="js.characters">
+        <source>characters</source>
+      </trans-unit>
+      <trans-unit id="js.outsideRange">
+        <source>outside the recommended range</source>
+      </trans-unit>
+      <trans-unit id="js.copy">
+        <source>Copy</source>
+      </trans-unit>
+      <trans-unit id="js.copied">
+        <source>Copied to clipboard.</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.unsupportedLanguage">
+        <source>Readability is only measured for German pages so far (page language: %s).</source>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.unsupportedLanguage">
+        <source>Sentence length is only measured for German pages so far (page language: %s).</source>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.unsupportedLanguage">
+        <source>Dates are only compared on German pages so far (page language: %s).</source>
+      </trans-unit>
+      <trans-unit id="module.noAccess">
+        <source>You do not have access to this page.</source>
+      </trans-unit>
+      <trans-unit id="panel.openModule">
+        <source>Full report</source>
+      </trans-unit>
+      <trans-unit id="panel.notAnalysed">
+        <source>This page has not been checked yet.</source>
+      </trans-unit>
+      <trans-unit id="panel.noProblems">
+        <source>No problems found.</source>
+      </trans-unit>
+      <trans-unit id="panel.title">
+        <source>Page quality</source>
+      </trans-unit>
+      <trans-unit id="panel.staleWarning">
+        <source>The page was changed after the last check. These values describe an older state.</source>
+      </trans-unit>
+      <trans-unit id="panel.languageComparison">
+        <source>Please select a single language for the quality analysis.</source>
+      </trans-unit>
+      <trans-unit id="module.errors">
+        <source>%s checks failed</source>
+      </trans-unit>
+      <trans-unit id="status.success">
+        <source>Good</source>
+      </trans-unit>
+      <trans-unit id="status.warning">
+        <source>Room for improvement</source>
+      </trans-unit>
+      <trans-unit id="status.danger">
+        <source>Needs work</source>
+      </trans-unit>
+      <trans-unit id="status.unknown">
+        <source>Not measurable</source>
+      </trans-unit>
+      <trans-unit id="panel.showDetails">
+        <source>Show details</source>
+      </trans-unit>
+      <trans-unit id="panel.hideDetails">
+        <source>Hide details</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.title">
+        <source>Main topic</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.help">
+        <source>Title, headline and introduction are where a visitor - and a search engine or an answer engine quoting the page - decides what the page is about. The main topic belongs there.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.notSet">
+        <source>No main topic set for this page.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.missingOnKeyPage">
+        <source>This is a key page, but no main topic has been set.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.ok">
+        <source>The main topic &quot;%s&quot; appears everywhere it counts.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.missing">
+        <source>The main topic &quot;%s&quot; appears neither in the title, the headline nor the introduction.</source>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.partial">
+        <source>The main topic &quot;%s&quot; is missing in: %s.</source>
+      </trans-unit>
+      <trans-unit id="place.title">
+        <source>page title</source>
+      </trans-unit>
+      <trans-unit id="place.headline">
+        <source>headline</source>
+      </trans-unit>
+      <trans-unit id="place.introduction">
+        <source>introduction</source>
+      </trans-unit>
+      <trans-unit id="place.description">
+        <source>meta description</source>
+      </trans-unit>
+      <trans-unit id="place.subheadings">
+        <source>subheadings</source>
+      </trans-unit>
+      <trans-unit id="place.url">
+        <source>page address</source>
+      </trans-unit>
+      <trans-unit id="panel.cornerstone">
+        <source>Key page</source>
+      </trans-unit>
+      <trans-unit id="serp.heading">
+        <source>Search result preview</source>
+      </trans-unit>
+      <trans-unit id="serp.noTitle">
+        <source>(no page title)</source>
+      </trans-unit>
+      <trans-unit id="serp.noDescription">
+        <source>No meta description: the search engine picks a passage itself, probably something like the text above.</source>
+      </trans-unit>
+      <trans-unit id="serp.notAvailable">
+        <source>The preview appears after the next check of this page.</source>
+      </trans-unit>
+      <trans-unit id="js.loadingHint">
+        <source>This can take up to a minute the first time, while the model is being loaded.</source>
+      </trans-unit>
+      <trans-unit id="js.suggestionsHeading">
+        <source>Suggestions</source>
+      </trans-unit>
+      <trans-unit id="js.editDescription">
+        <source>Edit meta description</source>
+      </trans-unit>
+      <trans-unit id="js.aiNote">
+        <source>Suggestions come from the configured AI service and are not saved automatically. Please check before use.</source>
+      </trans-unit>
+      <trans-unit id="js.copyManually">
+        <source>One-click copy needs HTTPS. The text is selected - press Ctrl+C.</source>
+      </trans-unit>
+      <trans-unit id="format.decimalSeparator">
+        <source>.</source>
+      </trans-unit>
+      <trans-unit id="format.thousandsSeparator">
+        <source>,</source>
+      </trans-unit>
+      <trans-unit id="section.navigation">
+        <source>Sections of this report</source>
+      </trans-unit>
+      <trans-unit id="section.quality">
+        <source>Quality</source>
+      </trans-unit>
+      <trans-unit id="section.performance">
+        <source>Performance</source>
+      </trans-unit>
+      <trans-unit id="section.search">
+        <source>Google Search</source>
+      </trans-unit>
+      <trans-unit id="performance.period">
+        <source>Period %s to %s</source>
+      </trans-unit>
+      <trans-unit id="performance.updated">
+        <source>Last updated: %s</source>
+      </trans-unit>
+      <trans-unit id="performance.stale">
+        <source>These figures have not been updated for several days. Is the scheduler task pagequality:metrics running?</source>
+      </trans-unit>
+      <trans-unit id="performance.noData">
+        <source>No performance data for this page yet.</source>
+      </trans-unit>
+      <trans-unit id="performance.loadFailed">
+        <source>The performance data could not be loaded. The quality report is not affected.</source>
+      </trans-unit>
+      <trans-unit id="performance.notInScores">
+        <source>These figures show whether the page is used and found. They do not feed into the quality scores.</source>
+      </trans-unit>
+      <trans-unit id="performance.comparedTo">
+        <source>compared with the previous period</source>
+      </trans-unit>
+      <trans-unit id="provider.matomo">
+        <source>Matomo</source>
+      </trans-unit>
+      <trans-unit id="provider.search-console">
+        <source>Google Search</source>
+      </trans-unit>
+      <trans-unit id="providerStatus.no_data">
+        <source>No data for this page in the period.</source>
+      </trans-unit>
+      <trans-unit id="providerStatus.error">
+        <source>Currently unavailable.</source>
+      </trans-unit>
+      <trans-unit id="providerStatus.details">
+        <source>Technical details</source>
+      </trans-unit>
+      <trans-unit id="figure.pageviews">
+        <source>Page views</source>
+      </trans-unit>
+      <trans-unit id="figure.entries">
+        <source>Entries</source>
+      </trans-unit>
+      <trans-unit id="figure.avgTime">
+        <source>Avg. time on page</source>
+      </trans-unit>
+      <trans-unit id="figure.impressions">
+        <source>Impressions</source>
+      </trans-unit>
+      <trans-unit id="figure.clicks">
+        <source>Clicks</source>
+      </trans-unit>
+      <trans-unit id="figure.ctr">
+        <source>Click-through rate</source>
+      </trans-unit>
+      <trans-unit id="figure.position">
+        <source>Avg. position</source>
+      </trans-unit>
+      <trans-unit id="trend.percent">
+        <source>%s %%</source>
+      </trans-unit>
+      <trans-unit id="trend.points">
+        <source>%s pts</source>
+      </trans-unit>
+      <trans-unit id="trend.positionBetter">
+        <source>%s places up</source>
+      </trans-unit>
+      <trans-unit id="trend.positionWorse">
+        <source>%s places down</source>
+      </trans-unit>
+      <trans-unit id="trend.new">
+        <source>new</source>
+      </trans-unit>
+      <trans-unit id="trend.unchanged">
+        <source>unchanged</source>
+      </trans-unit>
+      <trans-unit id="queries.title">
+        <source>Top search queries</source>
+      </trans-unit>
+      <trans-unit id="queries.query">
+        <source>Search query</source>
+      </trans-unit>
+      <trans-unit id="queries.note">
+        <source>The most frequent queries, not a complete list: Google omits rare queries for privacy reasons.</source>
+      </trans-unit>
+      <trans-unit id="insights.title">
+        <source>Hints</source>
+      </trans-unit>
+      <trans-unit id="insight.lowClickThroughRate">
+        <source>The page is shown often in Google, but clicked comparatively rarely. Check the page title and the meta description.</source>
+      </trans-unit>
+      <trans-unit id="insight.strikingDistance">
+        <source>The page has potential for better rankings: it appears often, mostly between positions 5 and 15.</source>
+      </trans-unit>
+      <trans-unit id="insight.searchTrafficWithWeakSeo">
+        <source>This page receives a lot of traffic from Google. Improving its SEO score (currently %s) is a particularly high priority here.</source>
+      </trans-unit>
+      <trans-unit id="insight.keyPageFewViews">
+        <source>This page is marked as a key page, but it is visited only rarely.</source>
+      </trans-unit>
+      <trans-unit id="insight.canonicalElsewhere">
+        <source>The canonical URL of this page points to another page. Search data for this content therefore appears under that page.</source>
+      </trans-unit>
+      <trans-unit id="performance.providerUpdated">
+        <source>As of %s</source>
+      </trans-unit>
+      <trans-unit id="providerStatus.not_returned">
+        <source>Search Console did not return this page in the period. On very large sites this is not proof of zero impressions: the answer was cut off at the row limit.</source>
+      </trans-unit>
+      <trans-unit id="module.title">
+        <source>Page quality</source>
+      </trans-unit>
+      <trans-unit id="pending.title">
+        <source>This page has not been checked yet</source>
+      </trans-unit>
+      <trans-unit id="pending.body">
+        <source>The check starts automatically. The page is fetched once in full; for extensive pages this can take a while.</source>
+      </trans-unit>
+      <trans-unit id="table.status">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="table.finding">
+        <source>Finding</source>
+      </trans-unit>
+      <trans-unit id="table.action">
+        <source>Action</source>
+      </trans-unit>
+      <trans-unit id="module.timings">
+        <source>The last check took %1$s s: fetching the page %2$s s (%3$s requests), checking %4$s s.</source>
+      </trans-unit>
+      <trans-unit id="js.analysingSlow">
+        <source>This page takes longer than usual. The duration depends on how fast TYPO3 delivers the page.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,16 @@
+page = PAGE
+page.10 = CONTENT
+page.10 {
+    table = tt_content
+    select.orderBy = sorting
+    renderObj = TEXT
+    renderObj.field = header
+    renderObj.wrap = <p>|</p>
+    wrap = <main>|</main>
+}
+
+# Proves that the preview simulates a session, not merely a set of group ids.
+[frontend.user.isLoggedIn]
+    page.20 = TEXT
+    page.20.value = SIMULIERTE_ANMELDUNG
+[END]

@@ -1,0 +1,42 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<ul class="ue-pagequality-findings">
+    <f:for each="{findings}" as="finding">
+        <li class="ue-pagequality-finding ue-pagequality-finding--{finding.severityClass}">
+            <span class="ue-pagequality-light ue-pagequality-light--small" aria-hidden="true"></span>
+
+            <div class="ue-pagequality-finding__body">
+                <p class="ue-pagequality-finding__title">
+                    <span class="visually-hidden">
+                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:severity.{finding.severity}" />:
+                    </span>
+                    <strong><f:translate key="{finding.titleKey}" /></strong>
+                </p>
+                <p class="ue-pagequality-finding__message">
+                    <f:translate key="{finding.messageKey}" arguments="{finding.arguments}" />
+                </p>
+
+                <f:if condition="{showHelp}">
+                    <details class="ue-pagequality-finding__help">
+                        <summary><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.why" /></summary>
+                        <p><f:translate key="{finding.helpKey}" /></p>
+                    </details>
+                </f:if>
+            </div>
+
+            <p class="ue-pagequality-finding__actions">
+                <f:if condition="{finding.editUri}">
+                    <a class="btn btn-default btn-sm" href="{finding.editUri}" data-edit-link="1">
+                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.edit" />
+                    </a>
+                </f:if>
+
+                <f:if condition="{aiAvailable} && {finding.identifier} == 'seo.metaDescription'">
+                    <button type="button" class="btn btn-default btn-sm" data-action="suggest-description">
+                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.suggestDescription" />
+                    </button>
+                </f:if>
+            </p>
+        </li>
+    </f:for>
+</ul>
+</html>

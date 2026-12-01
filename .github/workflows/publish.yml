@@ -1,0 +1,83 @@
+name: Publish to TER
+
+# Runs when a version tag such as 1.2.3 is pushed:
+#   git tag -a 1.2.3 -m "What changed"   (the message becomes the TER upload comment)
+#   git push origin 1.2.3
+#
+# Needs the repository secret TYPO3_API_TOKEN: a TER access token with the
+# scopes extension:read and extension:write, restricted to ue_pagequality.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write # for the GitHub release at the end
+
+jobs:
+  publish:
+    name: Publish ${{ github.ref_name }}
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ github.ref_name }}
+      TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+      TYPO3_EXCLUDE_FROM_PACKAGING: ${{ github.workspace }}/Build/tailor/ExcludeFromPackaging.php
+    steps:
+      - uses: actions/checkout@v4
+
+      # actions/checkout can leave a lightweight copy of the tag behind, which
+      # has no message. Fetch the annotated tag itself.
+      - name: Fetch annotated tag
+        run: git fetch --force origin "refs/tags/${VERSION}:refs/tags/${VERSION}"
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, intl, json, mbstring, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Check preconditions
+        run: |
+          if [ -z "$TYPO3_API_TOKEN" ]; then
+            echo "::error::The repository secret TYPO3_API_TOKEN is missing."
+            exit 1
+          fi
+          DECLARED=$(php -r '$c = json_decode(file_get_contents("composer.json"), true); echo $c["extra"]["typo3/cms"]["version"] ?? "";')
+          if [ "$DECLARED" != "$VERSION" ]; then
+            echo "::error::Tag ${VERSION} does not match extra.typo3/cms.version (${DECLARED}) in composer.json."
+            exit 1
+          fi
+
+      - name: Read upload comment from the tag message
+        run: |
+          COMMENT=$(git tag -l --format='%(contents)' "$VERSION" | sed '/-----BEGIN PGP SIGNATURE-----/,$d')
+          if [ -z "$(echo "$COMMENT" | tr -d '[:space:]')" ]; then
+            COMMENT="Released version ${VERSION}"
+          fi
+          DELIMITER="COMMENT_$(openssl rand -hex 8)"
+          {
+            echo "COMMENT<<${DELIMITER}"
+            echo "$COMMENT"
+            echo "${DELIMITER}"
+          } >> "$GITHUB_ENV"
+
+      - name: Install Tailor
+        run: |
+          composer global require --no-interaction --no-progress "typo3/tailor:^2.1"
+          composer global config bin-dir --absolute 2>/dev/null >> "$GITHUB_PATH"
+
+      - name: List archive contents
+        run: |
+          tailor create-artefact "$VERSION"
+          unzip -l tailor-version-artefact/*.zip
+          rm -rf tailor-version-artefact
+
+      - name: Publish to TER
+        run: tailor ter:publish --no-interaction --comment "$COMMENT" "$VERSION"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$VERSION" --verify-tag --title "$VERSION" --notes "$COMMENT"

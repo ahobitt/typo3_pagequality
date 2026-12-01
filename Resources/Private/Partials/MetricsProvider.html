@@ -1,0 +1,58 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="ue-pagequality-provider">
+    <h3 class="ue-pagequality-provider__title"><f:translate key="{provider.labelKey}" /></h3>
+    <p class="ue-pagequality-provider__updated">
+        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.providerUpdated"
+                     arguments="{0: provider.fetchedAt}" />
+    </p>
+
+    <f:switch expression="{provider.status}">
+        <f:case value="ok">
+            <dl class="ue-pagequality-figures">
+                <f:for each="{provider.figures}" as="figure">
+                    <div class="ue-pagequality-figure">
+                        <dt class="ue-pagequality-figure__label"><f:translate key="{figure.labelKey}" /></dt>
+                        <dd class="ue-pagequality-figure__value">{figure.value}</dd>
+                        <f:if condition="{figure.trend}">
+                            <!--
+                                Arrow and text, no red or green: a change is not a
+                                verdict. Fewer page views are not bad in themselves.
+                            -->
+                            <dd class="ue-pagequality-trend ue-pagequality-trend--{figure.trend.direction}">
+                                <span class="ue-pagequality-trend__arrow" aria-hidden="true"></span>
+                                <f:translate key="{figure.trend.key}" arguments="{figure.trend.arguments}" />
+                                <span class="visually-hidden">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.comparedTo" />
+                                </span>
+                            </dd>
+                        </f:if>
+                    </div>
+                </f:for>
+            </dl>
+        </f:case>
+        <f:case value="not_returned">
+            <!-- Beyond the row limit of a large property: not evidence of zero. -->
+            <p class="ue-pagequality-provider__status">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:providerStatus.not_returned" />
+            </p>
+        </f:case>
+        <f:case value="no_data">
+            <p class="ue-pagequality-provider__status">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:providerStatus.no_data" />
+            </p>
+        </f:case>
+        <f:defaultCase>
+            <!-- A failure is never shown as zero. -->
+            <p class="ue-pagequality-provider__status ue-pagequality-provider__status--error">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:providerStatus.error" />
+            </p>
+            <f:if condition="{provider.error}">
+                <details class="ue-pagequality-provider__details">
+                    <summary><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:providerStatus.details" /></summary>
+                    <p>{provider.error}</p>
+                </details>
+            </f:if>
+        </f:defaultCase>
+    </f:switch>
+</div>
+</html>

@@ -1,0 +1,12 @@
+"tt_content",,,,,,,
+,"uid","pid","sys_language_uid","CType","header","starttime","endtime"
+,1,1,0,"text","Inhalt der Startseite",0,0
+,2,2,0,"text","Inhalt des Entwurfs",0,0
+,3,3,0,"text","Immer sichtbar",0,0
+,4,4,0,"text","Inhalt des geschuetzten Bereichs",0,0
+,5,5,0,"text","Inhalt der Unterseite",0,0
+,6,3,0,"text","Startet mit der Seite",4102444800,0
+,7,3,0,"text","Startet erst viel spaeter",4200000000,0
+,8,3,0,"text","Bereits abgelaufen",0,4102444700
+,9,7,0,"text","Inhalt der Bereichsunterseite",0,0
+,10,10,0,"text","Inhalt der doppelt geschuetzten Seite",0,0

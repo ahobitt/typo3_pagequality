@@ -1,0 +1,54 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{queries}">
+    <div class="ue-pagequality-queries">
+        <h3 class="ue-pagequality-provider__title">
+            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:queries.title" />
+        </h3>
+
+        <f:if condition="{compact}">
+            <f:then>
+                <ol class="ue-pagequality-queries__list">
+                    <f:for each="{queries}" as="query" iteration="iteration">
+                        <f:if condition="{iteration.index} < {limit}">
+                            <li>{query.query} <span class="ue-pagequality-queries__meta">({query.clicks} · {query.position})</span></li>
+                        </f:if>
+                    </f:for>
+                </ol>
+            </f:then>
+            <f:else>
+                <div class="ue-pagequality-table-wrap">
+                    <table class="table table-striped ue-pagequality-queries__table">
+                        <thead>
+                            <tr>
+                                <th scope="col"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:queries.query" /></th>
+                                <th scope="col" class="text-end"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:figure.clicks" /></th>
+                                <th scope="col" class="text-end"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:figure.impressions" /></th>
+                                <th scope="col" class="text-end"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:figure.ctr" /></th>
+                                <th scope="col" class="text-end"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:figure.position" /></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <f:for each="{queries}" as="query" iteration="iteration">
+                                <f:if condition="{iteration.index} < {limit}">
+                                    <tr>
+                                        <th scope="row">{query.query}</th>
+                                        <td class="text-end">{query.clicks}</td>
+                                        <td class="text-end">{query.impressions}</td>
+                                        <td class="text-end">{query.ctr}</td>
+                                        <td class="text-end">{query.position}</td>
+                                    </tr>
+                                </f:if>
+                            </f:for>
+                        </tbody>
+                    </table>
+                </div>
+            </f:else>
+        </f:if>
+
+        <!-- The API returns the top rows, and Google omits rare queries. -->
+        <p class="ue-pagequality-queries__note">
+            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:queries.note" />
+        </p>
+    </div>
+</f:if>
+</html>

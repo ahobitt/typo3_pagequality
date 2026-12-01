@@ -1,0 +1,24 @@
+# Composer
+/vendor/
+/composer.lock
+
+# TYPO3 instance created by composer install / the testing framework
+/public/
+/var/
+/typo3temp/
+/.Build/
+
+# Tool caches
+/.phpunit.cache/
+/.php-cs-fixer.cache
+
+# Tailor
+/tailor-version-artefact/
+/tailor-version-upload/
+
+# Local environment
+/.env
+/.idea/
+/.vscode/
+/.ddev/
+.DS_Store

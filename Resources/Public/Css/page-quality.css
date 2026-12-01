@@ -1,0 +1,777 @@
+/*
+ * Page Quality - backend styling.
+ *
+ * Colour never carries meaning on its own: every traffic light sits next to a
+ * status in words. A tool that measures WCAG 1.4.1 on other people's pages has
+ * no business failing it itself.
+ *
+ * Colours are declared as tokens with a dark variant, because the TYPO3 v13+
+ * backend has a light and a dark theme and hard-coded values look broken in one
+ * of them.
+ */
+
+.ue-pagequality {
+  --uepq-success: #2e7d32;
+  --uepq-warning: #a15c00;
+  --uepq-danger: #b3261e;
+  --uepq-error: #6d28d9;
+  --uepq-notice: #4b5563;
+  --uepq-unknown: #6b7280;
+
+  --uepq-surface: rgba(0, 0, 0, 0.025);
+  --uepq-border: rgba(0, 0, 0, 0.14);
+  --uepq-muted: rgba(0, 0, 0, 0.6);
+
+}
+
+/* The panel is compact by design; the module uses the backend's own type size. */
+.ue-pagequality-panel {
+  font-size: 0.9375rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ue-pagequality {
+    --uepq-success: #6ee7a8;
+    --uepq-warning: #f0b45e;
+    --uepq-danger: #ff8a80;
+    --uepq-error: #c4b5fd;
+    --uepq-notice: #cbd5e1;
+    --uepq-unknown: #9ca3af;
+
+    --uepq-surface: rgba(255, 255, 255, 0.04);
+    --uepq-border: rgba(255, 255, 255, 0.18);
+    --uepq-muted: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* The backend also sets the scheme explicitly, independent of the OS. */
+[data-color-scheme='dark'] .ue-pagequality {
+  --uepq-success: #6ee7a8;
+  --uepq-warning: #f0b45e;
+  --uepq-danger: #ff8a80;
+  --uepq-error: #c4b5fd;
+  --uepq-notice: #cbd5e1;
+  --uepq-unknown: #9ca3af;
+
+  --uepq-surface: rgba(255, 255, 255, 0.04);
+  --uepq-border: rgba(255, 255, 255, 0.18);
+  --uepq-muted: rgba(255, 255, 255, 0.7);
+}
+
+/*
+ * List styles below are scoped to the panel's list (.ue-pagequality-findings).
+ * The module renders findings as a backend table whose rows carry the same
+ * class for the script; an unscoped "display: flex" turned those rows into
+ * flex boxes and broke the table.
+ */
+
+/* ---------------------------------------------------------------- panel box */
+
+.ue-pagequality-panel {
+  display: block;
+  border: 1px solid var(--uepq-border);
+  border-radius: 0.375rem;
+  background: var(--uepq-surface);
+  margin-block-end: 1rem;
+}
+
+.ue-pagequality-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-end: 0.875rem;
+}
+
+.ue-pagequality-header__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ue-pagequality-header__meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+}
+
+/* ------------------------------------------------------------ traffic light */
+
+.ue-pagequality-light {
+  display: inline-block;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: 50%;
+  flex: none;
+  background: var(--uepq-unknown);
+}
+
+.ue-pagequality-light--small {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+}
+
+.ue-pagequality-score--success .ue-pagequality-light,
+.ue-pagequality-finding--success .ue-pagequality-light,
+.ue-pagequality-light--success {
+  background: var(--uepq-success);
+}
+
+.ue-pagequality-score--warning .ue-pagequality-light,
+.ue-pagequality-finding--warning .ue-pagequality-light,
+.ue-pagequality-light--warning {
+  background: var(--uepq-warning);
+}
+
+.ue-pagequality-score--danger .ue-pagequality-light,
+.ue-pagequality-finding--danger .ue-pagequality-light,
+.ue-pagequality-light--danger {
+  background: var(--uepq-danger);
+}
+
+.ue-pagequality-finding--error .ue-pagequality-light {
+  background: var(--uepq-error);
+}
+
+.ue-pagequality-finding--notice .ue-pagequality-light {
+  background: var(--uepq-notice);
+}
+
+/* -------------------------------------------------------------- score cards */
+
+.ue-pagequality-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0 0 0.875rem;
+  padding: 0;
+}
+
+.ue-pagequality-score {
+  border: 1px solid var(--uepq-border);
+  border-radius: 0.3125rem;
+  padding: 0.625rem 0.75rem 0.75rem;
+}
+
+.ue-pagequality-score__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.ue-pagequality-score__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ue-pagequality-score__value {
+  margin: 0.125rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ue-pagequality-score--success .ue-pagequality-score__value { color: var(--uepq-success); }
+.ue-pagequality-score--warning .ue-pagequality-score__value { color: var(--uepq-warning); }
+.ue-pagequality-score--danger .ue-pagequality-score__value { color: var(--uepq-danger); }
+
+.ue-pagequality-score__value--unknown {
+  font-size: 1.25rem;
+  color: var(--uepq-unknown);
+}
+
+.ue-pagequality-score__status {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-bar {
+  display: block;
+  block-size: 0.25rem;
+  border-radius: 0.125rem;
+  background: var(--uepq-border);
+  overflow: hidden;
+}
+
+.ue-pagequality-bar__fill {
+  display: block;
+  block-size: 100%;
+  background: var(--uepq-unknown);
+}
+
+.ue-pagequality-score--success .ue-pagequality-bar__fill { background: var(--uepq-success); }
+.ue-pagequality-score--warning .ue-pagequality-bar__fill { background: var(--uepq-warning); }
+.ue-pagequality-score--danger .ue-pagequality-bar__fill { background: var(--uepq-danger); }
+
+/* ----------------------------------------------------------------- findings */
+
+.ue-pagequality-summary {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-summary__errors {
+  color: var(--uepq-error);
+  font-weight: 600;
+}
+
+.ue-pagequality-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ue-pagequality-findings > .ue-pagequality-finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.5rem 0;
+  border-block-start: 1px solid var(--uepq-border);
+}
+
+.ue-pagequality-findings > .ue-pagequality-finding:first-child {
+  border-block-start: 0;
+}
+
+.ue-pagequality-findings .ue-pagequality-light {
+  margin-block-start: 0.3125rem;
+}
+
+.ue-pagequality-findings .ue-pagequality-finding__body {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.ue-pagequality-finding__title,
+.ue-pagequality-finding__message {
+  margin: 0;
+}
+
+.ue-pagequality-finding__message {
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-finding__help {
+  margin-block-start: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.ue-pagequality-finding__actions {
+  margin: 0;
+  flex: none;
+  display: flex;
+  gap: 0.375rem;
+}
+
+/* -------------------------------------------------------------------- notes */
+
+.ue-pagequality-note {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-inline-start: 3px solid var(--uepq-border);
+  border-radius: 0.1875rem;
+  background: var(--uepq-surface);
+}
+
+.ue-pagequality-note--warning { border-inline-start-color: var(--uepq-warning); }
+.ue-pagequality-note--success { border-inline-start-color: var(--uepq-success); }
+
+.ue-pagequality-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+/* ------------------------------------------------------- module: dimensions */
+
+.ue-pagequality-dimension {
+  margin-block-start: 1.5rem;
+}
+
+.ue-pagequality-dimension__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+/* --------------------------------------------------------- AI suggestions */
+
+.ue-pagequality-suggestions ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.ue-pagequality-suggestions li {
+  border: 1px solid var(--uepq-border);
+  border-radius: 0.3125rem;
+  padding: 0.625rem 0.75rem;
+  margin-block-end: 0.5rem;
+}
+
+.ue-pagequality-suggestion-meta {
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+  margin: 0.25rem 0 0.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ue-pagequality-bar__fill {
+    transition: inline-size 0.3s ease;
+  }
+}
+
+/* ------------------------------------------------------ compact status row */
+
+/*
+ * One line in the page module. The panel sits between the editor and the
+ * content they came to edit, so by default it is a status bar, not a report.
+ */
+.ue-pagequality-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  min-block-size: 2.5rem;
+}
+
+.ue-pagequality-bar-row__title {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ue-pagequality-bar-row__note {
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-bar-row__meta {
+  margin-inline-start: auto;
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+  white-space: nowrap;
+}
+
+.ue-pagequality-inline-scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.875rem;
+}
+
+.ue-pagequality-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+
+.ue-pagequality-pill__label {
+  font-size: 0.875rem;
+}
+
+/* The number is what carries the verdict; the dot only supports it. */
+.ue-pagequality-pill__value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ue-pagequality-pill--success .ue-pagequality-light { background: var(--uepq-success); }
+.ue-pagequality-pill--warning .ue-pagequality-light { background: var(--uepq-warning); }
+.ue-pagequality-pill--danger .ue-pagequality-light { background: var(--uepq-danger); }
+.ue-pagequality-pill--success .ue-pagequality-pill__value { color: var(--uepq-success); }
+.ue-pagequality-pill--warning .ue-pagequality-pill__value { color: var(--uepq-warning); }
+.ue-pagequality-pill--danger .ue-pagequality-pill__value { color: var(--uepq-danger); }
+
+.ue-pagequality-flag {
+  font-size: 0.75rem;
+  padding: 0.0625rem 0.4375rem;
+  border: 1px solid var(--uepq-warning);
+  border-radius: 1rem;
+  color: var(--uepq-warning);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------- disclosure */
+
+.ue-pagequality-disclosure > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+/* The native marker is replaced by an explicit "Show details" label. */
+.ue-pagequality-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ue-pagequality-disclosure > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 0.375rem;
+}
+
+.ue-pagequality-toggle {
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
+}
+
+.ue-pagequality-toggle__hide,
+.ue-pagequality-disclosure[open] .ue-pagequality-toggle__show {
+  display: none;
+}
+
+.ue-pagequality-disclosure[open] .ue-pagequality-toggle__hide {
+  display: inline;
+}
+
+.ue-pagequality-disclosure[open] > summary {
+  border-block-end: 1px solid var(--uepq-border);
+}
+
+.ue-pagequality-disclosure__body {
+  padding: 0.75rem 0.875rem 0.875rem;
+}
+
+.ue-pagequality-flag--key {
+  border-color: currentColor;
+  color: inherit;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------- search result preview */
+
+/*
+ * A search result in its own width and typeface, so the browser measures the
+ * truncation the way the search engine does - by pixel width, not by counting
+ * characters. The values follow the common desktop result layout.
+ */
+.ue-pagequality-serp {
+  --uepq-serp-surface: #ffffff;
+  --uepq-serp-border: rgba(0, 0, 0, 0.12);
+  --uepq-serp-title: #1a0dab;
+  --uepq-serp-text: #202124;
+  --uepq-serp-muted: #4d5156;
+  --uepq-serp-favicon: #e8eaed;
+
+  margin: 0 0 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ue-pagequality-serp {
+    --uepq-serp-surface: #202124;
+    --uepq-serp-border: rgba(255, 255, 255, 0.16);
+    --uepq-serp-title: #99c3ff;
+    --uepq-serp-text: #dadce0;
+    --uepq-serp-muted: #bdc1c6;
+    --uepq-serp-favicon: #3c4043;
+  }
+}
+
+[data-color-scheme='dark'] .ue-pagequality-serp {
+  --uepq-serp-surface: #202124;
+  --uepq-serp-border: rgba(255, 255, 255, 0.16);
+  --uepq-serp-title: #99c3ff;
+  --uepq-serp-text: #dadce0;
+  --uepq-serp-muted: #bdc1c6;
+  --uepq-serp-favicon: #3c4043;
+}
+
+.ue-pagequality-serp__heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-serp__result {
+  max-inline-size: 600px;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--uepq-serp-border);
+  border-radius: 0.5rem;
+  background: var(--uepq-serp-surface);
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  color: var(--uepq-serp-text);
+}
+
+.ue-pagequality-serp__source {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-end: 0.25rem;
+}
+
+.ue-pagequality-serp__favicon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  background: var(--uepq-serp-favicon);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.ue-pagequality-serp__source-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  line-height: 1.3;
+}
+
+.ue-pagequality-serp__site {
+  font-size: 14px;
+}
+
+.ue-pagequality-serp__url {
+  font-size: 12px;
+  color: var(--uepq-serp-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* One line, cut by width - the way the result list does it. */
+.ue-pagequality-serp__title {
+  margin: 0.125rem 0 0.25rem;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--uepq-serp-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Two lines, then an ellipsis. */
+.ue-pagequality-serp__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--uepq-serp-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ue-pagequality-serp__description--fallback {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.ue-pagequality-serp__missing {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.ue-pagequality-serp__hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+}
+
+/* -------------------------------------------- inline suggestions at a finding */
+
+.ue-pagequality-finding__body .ue-pagequality-suggestions {
+  margin-block-start: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border-inline-start: 3px solid var(--uepq-border);
+  border-radius: 0.1875rem;
+  background: var(--uepq-surface);
+}
+
+.ue-pagequality-suggestions:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ue-pagequality-suggestions__heading {
+  margin: 0 0 0.375rem;
+  font-weight: 600;
+}
+
+.ue-pagequality-suggestions__status {
+  margin: 0;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-suggestions__status--error {
+  color: var(--uepq-danger);
+}
+
+.ue-pagequality-suggestions [aria-busy='true'],
+[data-action][aria-busy='true'] {
+  cursor: progress;
+}
+
+/* ------------------------------------------------------------- performance */
+
+/*
+ * Visibly apart from the quality scores: a thin rule above, no traffic lights,
+ * no red or green in the trends. These figures describe use, not quality.
+ */
+.ue-pagequality-performance {
+  margin-block-start: 1rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--uepq-border);
+}
+
+.ue-pagequality-performance__heading,
+.ue-pagequality-section-heading {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ue-pagequality-section-heading {
+  margin-block-start: 1.75rem;
+  font-size: 1.125rem;
+}
+
+.ue-pagequality-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+}
+
+.ue-pagequality-metrics-meta,
+.ue-pagequality-performance__note,
+.ue-pagequality-queries__note {
+  margin: 0 0 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.ue-pagequality-provider__title {
+  margin: 0.5rem 0 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ue-pagequality-provider__status {
+  margin: 0;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-provider__details {
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.ue-pagequality-figure {
+  margin: 0;
+}
+
+.ue-pagequality-figure__label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--uepq-muted);
+}
+
+.ue-pagequality-figure__value {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ue-pagequality-trend {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--uepq-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Direction by shape, not by colour: a change is not a verdict. */
+.ue-pagequality-trend__arrow::before { content: '\2192\00a0'; }
+.ue-pagequality-trend--up .ue-pagequality-trend__arrow::before { content: '\2197\00a0'; }
+.ue-pagequality-trend--down .ue-pagequality-trend__arrow::before { content: '\2198\00a0'; }
+.ue-pagequality-trend--new .ue-pagequality-trend__arrow::before { content: '\2605\00a0'; }
+
+.ue-pagequality-queries__list {
+  margin: 0 0 0.25rem;
+  padding-inline-start: 1.25rem;
+}
+
+.ue-pagequality-queries__meta {
+  color: var(--uepq-muted);
+  font-size: 0.8125rem;
+}
+
+.ue-pagequality-table-wrap {
+  overflow-x: auto;
+}
+
+.ue-pagequality-queries__table th[scope='row'] {
+  font-weight: 400;
+}
+
+.ue-pagequality-insights__list {
+  margin: 0 0 0.5rem;
+  padding-inline-start: 1.25rem;
+}
+
+.ue-pagequality-insights__list li {
+  margin-block-end: 0.25rem;
+}
+
+.ue-pagequality-provider__updated {
+  margin: -0.25rem 0 0.375rem;
+  font-size: 0.75rem;
+  color: var(--uepq-muted);
+}
+
+/* ------------------------------------------------------- analysis progress */
+
+.ue-pagequality-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.ue-pagequality-progress[hidden] {
+  display: none;
+}
+
+.ue-pagequality-progress__elapsed {
+  font-variant-numeric: tabular-nums;
+  color: var(--uepq-muted, inherit);
+}
+
+.ue-pagequality-progress__hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* After a failure the spinner stops; the reason stays readable in place. */
+.ue-pagequality-progress--failed .t3js-icon {
+  display: none;
+}

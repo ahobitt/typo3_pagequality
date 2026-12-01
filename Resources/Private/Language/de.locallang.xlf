@@ -1,0 +1,924 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0" xmlns:t3="http://typo3.org/schemas/xliff">
+  <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-09-18T00:00:00Z" product-name="ue_pagequality">
+    <header/>
+    <body>
+      <trans-unit id="dimension.seo" approved="yes">
+        <source>Findability (SEO)</source>
+        <target>Auffindbarkeit (SEO)</target>
+      </trans-unit>
+      <trans-unit id="dimension.geo" approved="yes">
+        <source>Citability (GEO)</source>
+        <target>Zitierfähigkeit (GEO)</target>
+      </trans-unit>
+      <trans-unit id="dimension.accessibility" approved="yes">
+        <source>Accessibility</source>
+        <target>Barrierefreiheit</target>
+      </trans-unit>
+      <trans-unit id="check.failed" approved="yes">
+        <source>This check could not be evaluated.</source>
+        <target>Diese Prüfung konnte nicht ausgewertet werden.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.title" approved="yes">
+        <source>Page title</source>
+        <target>Seitentitel</target>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.help" approved="yes">
+        <source>The title is the headline of every search result. Overlong titles are truncated, very short ones waste the slot.</source>
+        <target>Der Titel ist die Überschrift jedes Suchergebnisses. Zu lange Titel werden abgeschnitten, zu kurze verschenken Platz.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.missing" approved="yes">
+        <source>The page has no title.</source>
+        <target>Die Seite hat keinen Titel.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.tooShort" approved="yes">
+        <source>The title is only %s characters long, at least %s are recommended.</source>
+        <target>Der Titel ist nur %s Zeichen lang, empfohlen sind mindestens %s.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.tooLong" approved="yes">
+        <source>The title is %s characters long and will be truncated after about %s.</source>
+        <target>Der Titel ist %s Zeichen lang und wird nach etwa %s Zeichen abgeschnitten.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.pageTitle.ok" approved="yes">
+        <source>The title has a good length (%s characters).</source>
+        <target>Der Titel hat eine gute Länge (%s Zeichen).</target>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.title" approved="yes">
+        <source>Meta description</source>
+        <target>Meta-Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.help" approved="yes">
+        <source>The description decides whether a search result gets clicked. Without one the search engine cuts an excerpt itself.</source>
+        <target>Die Beschreibung entscheidet, ob jemand das Suchergebnis anklickt. Ohne eigene Beschreibung schneidet die Suchmaschine selbst einen Textausschnitt zu.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.missing" approved="yes">
+        <source>The page has no meta description.</source>
+        <target>Die Seite hat keine Meta-Beschreibung.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.tooShort" approved="yes">
+        <source>The description is only %s characters long, at least %s are recommended.</source>
+        <target>Die Beschreibung ist nur %s Zeichen lang, empfohlen sind mindestens %s.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.tooLong" approved="yes">
+        <source>The description is %s characters long and will be truncated after about %s.</source>
+        <target>Die Beschreibung ist %s Zeichen lang und wird nach etwa %s Zeichen abgeschnitten.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.metaDescription.ok" approved="yes">
+        <source>The description has a good length (%s characters).</source>
+        <target>Die Beschreibung hat eine gute Länge (%s Zeichen).</target>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.title" approved="yes">
+        <source>Main heading</source>
+        <target>Hauptüberschrift</target>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.help" approved="yes">
+        <source>Exactly one first level heading states what the page is about, for search engines and for screen reader navigation alike.</source>
+        <target>Genau eine Überschrift erster Ebene beschreibt, worum es auf der Seite geht — für Suchmaschinen und für die Navigation per Screenreader.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.ok" approved="yes">
+        <source>The page has exactly one first level heading.</source>
+        <target>Die Seite hat genau eine Überschrift erster Ebene.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.missing" approved="yes">
+        <source>The page has no first level heading.</source>
+        <target>Die Seite hat keine Überschrift erster Ebene.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.singleH1.multiple" approved="yes">
+        <source>The page has %s first level headings, exactly one is expected.</source>
+        <target>Die Seite hat %s Überschriften erster Ebene, erwartet wird genau eine.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.title" approved="yes">
+        <source>Canonical link</source>
+        <target>Canonical-Link</target>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.help" approved="yes">
+        <source>A canonical link pointing elsewhere removes the page from the index. This usually happens by accident when pages are copied.</source>
+        <target>Ein Canonical-Link, der auf eine andere Seite zeigt, nimmt diese Seite aus dem Index. Das passiert meist versehentlich beim Kopieren von Seiten.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.missing" approved="yes">
+        <source>The page has no canonical link.</source>
+        <target>Die Seite hat keinen Canonical-Link.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.foreign" approved="yes">
+        <source>The canonical link points to another address (%s), so this page will not be indexed.</source>
+        <target>Der Canonical-Link zeigt auf eine andere Adresse (%s). Diese Seite wird dadurch nicht indexiert.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.canonical.ok" approved="yes">
+        <source>The canonical link points to this page.</source>
+        <target>Der Canonical-Link zeigt auf diese Seite.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.title" approved="yes">
+        <source>Structured data</source>
+        <target>Strukturierte Daten</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.help" approved="yes">
+        <source>Structured data tells a machine what kind of thing a page describes. For a university, Course, Event, Person and EducationalOrganization are the relevant types.</source>
+        <target>Strukturierte Daten sagen einer Maschine, um was für ein Ding es auf der Seite geht. Für eine Universität sind Course, Event, Person und EducationalOrganization relevant.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.missing" approved="yes">
+        <source>The page contains no structured data.</source>
+        <target>Die Seite enthält keine strukturierten Daten.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.invalid" approved="yes">
+        <source>The page contains structured data that is not valid JSON.</source>
+        <target>Die Seite enthält strukturierte Daten, die kein gültiges JSON sind.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.untyped" approved="yes">
+        <source>The structured data carries no type.</source>
+        <target>Die strukturierten Daten tragen keinen Typ.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredData.ok" approved="yes">
+        <source>Structured data of type %s found.</source>
+        <target>Strukturierte Daten vom Typ %s gefunden.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.title" approved="yes">
+        <source>Answer in the first paragraph</source>
+        <target>Antwort im ersten Absatz</target>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.help" approved="yes">
+        <source>Generative engines read a page in chunks and quote the passage answering the question. A first paragraph that answers its own headline is far more likely to be quoted correctly.</source>
+        <target>Antwortsysteme lesen Seiten in Abschnitten und zitieren die Passage, die die Frage beantwortet. Ein erster Absatz, der die Überschrift beantwortet, wird eher korrekt zitiert — und ist für alle anderen leichter zu lesen.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.missing" approved="yes">
+        <source>The content area has no introductory paragraph.</source>
+        <target>Der Inhaltsbereich hat keinen einleitenden Absatz.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.tooShort" approved="yes">
+        <source>The first paragraph is very short (%s characters) and hardly answers the headline.</source>
+        <target>Der erste Absatz ist mit %s Zeichen sehr kurz und beantwortet die Überschrift kaum.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.tooLong" approved="yes">
+        <source>The first paragraph is %s characters long, under %s it works better as a quotable answer.</source>
+        <target>Der erste Absatz ist %s Zeichen lang. Unter %s Zeichen funktioniert er besser als zitierfähige Antwort.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.answerFirst.ok" approved="yes">
+        <source>The first paragraph is a usable answer (%s characters).</source>
+        <target>Der erste Absatz ist eine brauchbare Antwort (%s Zeichen).</target>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.title" approved="yes">
+        <source>Naming the subject</source>
+        <target>Gegenstand benennen</target>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.help" approved="yes">
+        <source>When a page is split into chunks the opening sentence loses its context. &quot;Hier finden Sie ...&quot; says nothing once the headline is gone.</source>
+        <target>Wird eine Seite in Abschnitte zerlegt, verliert der erste Satz seinen Kontext. „Hier finden Sie …“ sagt ohne Überschrift nichts mehr.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.notApplicable" approved="yes">
+        <source>No introductory paragraph to evaluate.</source>
+        <target>Kein einleitender Absatz vorhanden.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.deictic" approved="yes">
+        <source>The first paragraph refers to the page instead of naming its subject: &quot;%s&quot;</source>
+        <target>Der erste Absatz verweist auf die Seite, statt den Gegenstand zu benennen: „%s“</target>
+      </trans-unit>
+      <trans-unit id="check.geo.entityClarity.ok" approved="yes">
+        <source>The first paragraph names its subject.</source>
+        <target>Der erste Absatz benennt seinen Gegenstand.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.title" approved="yes">
+        <source>Content in PDF only</source>
+        <target>Inhalt nur im PDF</target>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.help" approved="yes">
+        <source>A page consisting of a headline and a PDF link is unusable for crawlers and screen readers alike, and an untagged PDF fails accessibility requirements outright.</source>
+        <target>Eine Seite, die aus Überschrift und PDF-Link besteht, ist weder für Suchmaschinen noch für Screenreader nutzbar. Ein ungetaggtes PDF verfehlt die Anforderungen an Barrierefreiheit ohnehin.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.notApplicable" approved="yes">
+        <source>The page links no documents.</source>
+        <target>Die Seite verlinkt keine Dokumente.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.offloaded" approved="yes">
+        <source>The page links %s document(s) but contains only %s characters of its own text.</source>
+        <target>Die Seite verlinkt %s Dokument(e), hat aber nur %s Zeichen eigenen Text.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.many" approved="yes">
+        <source>The page links %s documents. Check whether the key information belongs on the page itself.</source>
+        <target>Die Seite verlinkt %s Dokumente. Prüfen Sie, ob die Kernaussagen auf die Seite selbst gehören.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.contentOnlyInPdf.ok" approved="yes">
+        <source>The page has its own text next to the %s linked document(s).</source>
+        <target>Die Seite hat neben %s verlinkten Dokument(en) eigenen Text.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.title" approved="yes">
+        <source>Date of last change</source>
+        <target>Datum der letzten Änderung</target>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.help" approved="yes">
+        <source>Answer engines weigh recency heavily, and for deadline-driven content readers need the date just as much.</source>
+        <target>Antwortsysteme gewichten Aktualität stark. Bei fristgebundenen Inhalten brauchen Leserinnen und Leser das Datum genauso.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.ok" approved="yes">
+        <source>The page carries a machine readable date.</source>
+        <target>Die Seite trägt ein maschinenlesbares Datum.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.lastModified.missing" approved="yes">
+        <source>The page carries no machine readable date of last change.</source>
+        <target>Die Seite trägt kein maschinenlesbares Änderungsdatum.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.title" approved="yes">
+        <source>Heading outline</source>
+        <target>Überschriftenstruktur</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.help" approved="yes">
+        <source>Screen reader users navigate by heading outline. A skipped level breaks that outline (WCAG 1.3.1).</source>
+        <target>Screenreader-Nutzende navigieren über die Überschriftenstruktur. Eine übersprungene Ebene zerstört diese Struktur (WCAG 1.3.1). Meist entsteht das, wenn eine Überschrift wegen ihrer Schriftgröße gewählt wird.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.noHeadings" approved="yes">
+        <source>The page has no headings at all.</source>
+        <target>Die Seite hat überhaupt keine Überschriften.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.skipped" approved="yes">
+        <source>The outline jumps from %s to %s at &quot;%s&quot;.</source>
+        <target>Die Gliederung springt von %s auf %s bei „%s“.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.headingHierarchy.ok" approved="yes">
+        <source>The outline is complete (%s headings).</source>
+        <target>Die Gliederung ist lückenlos (%s Überschriften).</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.title" approved="yes">
+        <source>Image alternative texts</source>
+        <target>Alternativtexte für Bilder</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.help" approved="yes">
+        <source>A missing and an empty alt attribute mean different things: the empty one marks an image as decorative, which is a valid editorial decision. Only the absent attribute is a defect.</source>
+        <target>Ein fehlendes und ein leeres alt-Attribut bedeuten Unterschiedliches: Das leere markiert ein Bild als dekorativ, was eine zulässige redaktionelle Entscheidung ist. Nur das fehlende ist ein Fehler.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.notApplicable" approved="yes">
+        <source>The content area contains no images.</source>
+        <target>Der Inhaltsbereich enthält keine Bilder.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.missing" approved="yes">
+        <source>%s image(s) have no alt attribute: %s</source>
+        <target>%s Bild(er) haben kein alt-Attribut: %s</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.imageAltText.ok" approved="yes">
+        <source>All %s images carry a text alternative.</source>
+        <target>Alle %s Bilder tragen eine Textalternative.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.title" approved="yes">
+        <source>Link texts</source>
+        <target>Linktexte</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.help" approved="yes">
+        <source>Screen readers can list all links of a page out of context. &quot;Hier&quot; and &quot;mehr&quot; are useless in such a list (WCAG 2.4.4).</source>
+        <target>Screenreader können alle Links einer Seite aus dem Zusammenhang gelöst auflisten. „Hier“ und „mehr“ sind in so einer Liste wertlos (WCAG 2.4.4).</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.notApplicable" approved="yes">
+        <source>The content area contains no links.</source>
+        <target>Der Inhaltsbereich enthält keine Links.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.empty" approved="yes">
+        <source>%s link(s) have no readable text.</source>
+        <target>%s Link(s) haben keinen lesbaren Text.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.generic" approved="yes">
+        <source>%s link(s) use a generic text: %s</source>
+        <target>%s Link(s) verwenden einen nichtssagenden Text: %s</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.linkText.ok" approved="yes">
+        <source>All %s links have a meaningful text.</source>
+        <target>Alle %s Links haben einen aussagekräftigen Text.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.title" approved="yes">
+        <source>Page language</source>
+        <target>Seitensprache</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.help" approved="yes">
+        <source>Without a language attribute a screen reader reads German text with an English voice (WCAG 3.1.1).</source>
+        <target>Ohne Sprachauszeichnung liest ein Screenreader deutschen Text mit englischer Stimme (WCAG 3.1.1). Auf einer zweisprachigen Website fängt das auch nicht umgestellte Übersetzungen ab.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.missing" approved="yes">
+        <source>The document carries no language attribute.</source>
+        <target>Das Dokument trägt keine Sprachauszeichnung.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.invalid" approved="yes">
+        <source>The language attribute &quot;%s&quot; is not a valid language tag.</source>
+        <target>Die Sprachauszeichnung „%s“ ist kein gültiges Sprachkennzeichen.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.ok" approved="yes">
+        <source>The document language is set to &quot;%s&quot;.</source>
+        <target>Die Dokumentsprache ist auf „%s“ gesetzt.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.title" approved="yes">
+        <source>Table headers</source>
+        <target>Tabellenkopfzellen</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.help" approved="yes">
+        <source>A data table without header cells cannot be read row by row with assistive technology (WCAG 1.3.1).</source>
+        <target>Eine Datentabelle ohne Kopfzellen lässt sich mit Hilfsmitteln nicht Zeile für Zeile lesen (WCAG 1.3.1). Stundenpläne und Sprechzeiten sind die üblichen Kandidaten.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.notApplicable" approved="yes">
+        <source>The content area contains no tables.</source>
+        <target>Der Inhaltsbereich enthält keine Tabellen.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.missing" approved="yes">
+        <source>%s of %s table(s) have no header cells.</source>
+        <target>%s von %s Tabelle(n) haben keine Kopfzellen.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.tableHeader.ok" approved="yes">
+        <source>All %s tables have header cells.</source>
+        <target>Alle %s Tabellen haben Kopfzellen.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.title" approved="yes">
+        <source>Frame titles</source>
+        <target>Titel eingebetteter Frames</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.help" approved="yes">
+        <source>Embedded frames need a title so assistive technology can announce what they contain (WCAG 4.1.2).</source>
+        <target>Eingebettete Frames — Vorlesungsaufzeichnungen, Karten, externe Buchungstools — brauchen einen Titel, damit Hilfsmittel ansagen können, was darin steckt (WCAG 4.1.2).</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.notApplicable" approved="yes">
+        <source>The page embeds no frames.</source>
+        <target>Die Seite bindet keine Frames ein.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.missing" approved="yes">
+        <source>%s embedded frame(s) have no title.</source>
+        <target>%s eingebettete Frame(s) haben keinen Titel.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.frameTitle.ok" approved="yes">
+        <source>All %s embedded frames have a title.</source>
+        <target>Alle %s eingebetteten Frames haben einen Titel.</target>
+      </trans-unit>
+      <trans-unit id="module.noPageSelected" approved="yes">
+        <source>Please select a page in the page tree.</source>
+        <target>Bitte wählen Sie links im Seitenbaum eine Seite aus.</target>
+      </trans-unit>
+      <trans-unit id="module.analyse" approved="yes">
+        <source>Analyse now</source>
+        <target>Jetzt prüfen</target>
+      </trans-unit>
+      <trans-unit id="module.reanalyse" approved="yes">
+        <source>Analyse again</source>
+        <target>Erneut prüfen</target>
+      </trans-unit>
+      <trans-unit id="module.stale" approved="yes">
+        <source>This report was created before the last change to the page.</source>
+        <target>Dieser Bericht stammt von vor der letzten Änderung an der Seite.</target>
+      </trans-unit>
+      <trans-unit id="module.analysedAt" approved="yes">
+        <source>Last analysed: %s</source>
+        <target>Zuletzt geprüft: %s</target>
+      </trans-unit>
+      <trans-unit id="module.problems" approved="yes">
+        <source>%s problems</source>
+        <target>%s Probleme</target>
+      </trans-unit>
+      <trans-unit id="module.notices" approved="yes">
+        <source>%s notices</source>
+        <target>%s Hinweise</target>
+      </trans-unit>
+      <trans-unit id="module.edit" approved="yes">
+        <source>Fix this</source>
+        <target>Hier beheben</target>
+      </trans-unit>
+      <trans-unit id="module.suggestDescription" approved="yes">
+        <source>Suggest a description</source>
+        <target>Beschreibung vorschlagen</target>
+      </trans-unit>
+      <trans-unit id="module.suggestionHint" approved="yes">
+        <source>Suggestions come from the configured AI service and are not saved automatically. Please check before use.</source>
+        <target>Vorschläge stammen vom konfigurierten KI-Dienst und werden nicht automatisch gespeichert. Bitte vor der Übernahme prüfen.</target>
+      </trans-unit>
+      <trans-unit id="module.error" approved="yes">
+        <source>The page could not be analysed: %s</source>
+        <target>Die Seite konnte nicht geprüft werden: %s</target>
+      </trans-unit>
+      <trans-unit id="module.score" approved="yes">
+        <source>Score</source>
+        <target>Bewertung</target>
+      </trans-unit>
+      <trans-unit id="severity.ok" approved="yes">
+        <source>OK</source>
+        <target>In Ordnung</target>
+      </trans-unit>
+      <trans-unit id="severity.notice" approved="yes">
+        <source>Notice</source>
+        <target>Hinweis</target>
+      </trans-unit>
+      <trans-unit id="severity.problem" approved="yes">
+        <source>Problem</source>
+        <target>Problem</target>
+      </trans-unit>
+      <trans-unit id="severity.notApplicable" approved="yes">
+        <source>Not applicable</source>
+        <target>Nicht zutreffend</target>
+      </trans-unit>
+      <trans-unit id="module.why" approved="yes">
+        <source>Why does this matter?</source>
+        <target>Warum ist das wichtig?</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.title" approved="yes">
+        <source>Structured data matches the visible page</source>
+        <target>Strukturierte Daten stimmen mit der Seite überein</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.help" approved="yes">
+        <source>A wrong machine readable date is worse than a missing one: an answer engine will state it confidently, and nobody proof-reads JSON-LD. Every date in the structured data therefore has to appear in the visible text. The other way round is fine - the text may mention further dates without all of them needing markup.</source>
+        <target>Ein falsches maschinenlesbares Datum ist schlimmer als ein fehlendes: Ein Antwortsystem gibt es selbstbewusst aus, und niemand liest JSON-LD Korrektur. Jedes Datum aus den strukturierten Daten muss deshalb im sichtbaren Text vorkommen. Umgekehrt gilt das nicht — der Text darf weitere Daten nennen, ohne dass alle ausgezeichnet sein müssen.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.notApplicable" approved="yes">
+        <source>The structured data contains no dates to verify.</source>
+        <target>Die strukturierten Daten enthalten keine prüfbaren Datumsangaben.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.ok" approved="yes">
+        <source>All %s structured dates also appear in the visible text.</source>
+        <target>Alle %s strukturierten Datumsangaben kommen auch im sichtbaren Text vor.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.contradiction" approved="yes">
+        <source>The structured data states %s, but the visible text gives a different date (%s). One of the two is wrong.</source>
+        <target>Die strukturierten Daten nennen %s, im sichtbaren Text steht aber ein anderes Datum (%s). Eine der beiden Angaben ist falsch.</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.notVisible" approved="yes">
+        <source>The structured data states %s, but that date appears nowhere on the page.</source>
+        <target>Die strukturierten Daten nennen %s, dieses Datum steht aber nirgends auf der Seite.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.title" approved="yes">
+        <source>Broken links</source>
+        <target>Defekte Links</target>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.help" approved="yes">
+        <source>Read from EXT:linkvalidator rather than checked again, so external servers are not crawled twice. A study regulation linking into the void is the worst thing a university page can do.</source>
+        <target>Wird aus EXT:linkvalidator gelesen statt erneut geprüft, damit externe Server nicht doppelt angefragt werden. Eine Prüfungsordnung, die ins Leere zeigt, ist das Schlimmste, was eine Uni-Seite tun kann.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.notInstalled" approved="yes">
+        <source>EXT:linkvalidator is not installed, so links cannot be verified.</source>
+        <target>EXT:linkvalidator ist nicht installiert, Links können daher nicht geprüft werden.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.notChecked" approved="yes">
+        <source>EXT:linkvalidator has not produced any results yet. Has the scheduler task run?</source>
+        <target>EXT:linkvalidator hat noch keine Ergebnisse geliefert. Läuft der Scheduler-Task?</target>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.ok" approved="yes">
+        <source>No broken links reported for this page.</source>
+        <target>Für diese Seite sind keine defekten Links gemeldet.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.brokenLinks.broken" approved="yes">
+        <source>%s broken link(s) on this page: %s</source>
+        <target>%s defekte(r) Link(s) auf dieser Seite: %s</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.title" approved="yes">
+        <source>Comprehensibility</source>
+        <target>Verständlichkeit</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.help" approved="yes">
+        <source>Scored with the Amstad adaptation of Flesch Reading Ease, which is calibrated for German. For a public body this is not a ranking question: BITV 2.0 requires content to be understandable, and a text nobody can follow excludes people just as effectively as a missing alt text.</source>
+        <target>Bewertet mit der Amstad-Formel, der deutschen Anpassung des Flesch-Reading-Ease. Für eine öffentliche Stelle ist das keine Ranking-Frage: Die BITV 2.0 verlangt verständliche Inhalte, und ein Text, dem niemand folgen kann, schließt Menschen genauso aus wie ein fehlender Alternativtext.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.tooShort" approved="yes">
+        <source>Too little running text to judge.</source>
+        <target>Zu wenig Fließtext für eine Bewertung.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.ok" approved="yes">
+        <source>The text reads easily (score %s of 100).</source>
+        <target>Der Text liest sich gut (Wert %s von 100).</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.demanding" approved="yes">
+        <source>The text is demanding (score %s of 100). Shorter sentences and fewer compound nouns would help.</source>
+        <target>Der Text ist anspruchsvoll (Wert %s von 100). Kürzere Sätze und weniger Wortungetüme würden helfen.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.hard" approved="yes">
+        <source>The text is hard to follow (score %s of 100).</source>
+        <target>Dem Text ist schwer zu folgen (Wert %s von 100).</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.title" approved="yes">
+        <source>Sentence length</source>
+        <target>Satzlänge</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.help" approved="yes">
+        <source>Sentence length is the one lever that reliably moves German administrative prose in the right direction. Below 16 words on average reads comfortably; above 20 most readers lose the thread.</source>
+        <target>Die Satzlänge ist der eine Hebel, der deutsches Behördendeutsch zuverlässig in die richtige Richtung bewegt. Unter 16 Wörtern im Schnitt liest es sich angenehm, über 20 verlieren die meisten den Faden.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.tooShort" approved="yes">
+        <source>Too little running text to judge.</source>
+        <target>Zu wenig Fließtext für eine Bewertung.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.ok" approved="yes">
+        <source>Sentences average %s words.</source>
+        <target>Die Sätze sind im Schnitt %s Wörter lang.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.borderline" approved="yes">
+        <source>Sentences average %s words, which is at the upper limit.</source>
+        <target>Die Sätze sind im Schnitt %s Wörter lang, das ist die obere Grenze.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.someLong" approved="yes">
+        <source>%s sentence(s) are very long. The longest has %s words: &quot;%s&quot;</source>
+        <target>%s Satz/Sätze sind sehr lang. Der längste hat %s Wörter: „%s“</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.tooLong" approved="yes">
+        <source>Sentences average %s words. The longest has %s words: &quot;%s&quot;</source>
+        <target>Die Sätze sind im Schnitt %s Wörter lang. Der längste hat %s Wörter: „%s“</target>
+      </trans-unit>
+      <trans-unit id="module.previewNotice" approved="yes">
+        <source>This page is not publicly visible yet. The preview was analysed.</source>
+        <target>Diese Seite ist noch nicht öffentlich sichtbar. Geprüft wurde die Vorschau.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.languageAttribute.mismatch" approved="yes">
+        <source>The document declares &quot;%s&quot; although the site configuration promises &quot;%s&quot; for this page.</source>
+        <target>Das Dokument deklariert „%s“, obwohl die Site-Konfiguration für diese Seite „%s“ vorsieht.</target>
+      </trans-unit>
+      <trans-unit id="severity.error" approved="yes">
+        <source>Check failed</source>
+        <target>Prüfung fehlgeschlagen</target>
+      </trans-unit>
+      <trans-unit id="module.scoreIncomplete" approved="yes">
+        <source>Not fully measurable</source>
+        <target>Nicht vollständig messbar</target>
+      </trans-unit>
+      <trans-unit id="js.analysing" approved="yes">
+        <source>Fetching and checking the page …</source>
+        <target>Seite wird abgerufen und geprüft …</target>
+      </trans-unit>
+      <trans-unit id="js.analysisFailed" approved="yes">
+        <source>The page could not be analysed.</source>
+        <target>Die Seite konnte nicht geprüft werden.</target>
+      </trans-unit>
+      <trans-unit id="js.loading" approved="yes">
+        <source>Generating suggestions…</source>
+        <target>Vorschläge werden erzeugt …</target>
+      </trans-unit>
+      <trans-unit id="js.rateLimit" approved="yes">
+        <source>Request limit reached. Please try again later.</source>
+        <target>Anfragelimit erreicht. Bitte später erneut versuchen.</target>
+      </trans-unit>
+      <trans-unit id="js.unavailable" approved="yes">
+        <source>The suggestion service is not reachable right now.</source>
+        <target>Der Vorschlagsdienst ist derzeit nicht erreichbar.</target>
+      </trans-unit>
+      <trans-unit id="js.characters" approved="yes">
+        <source>characters</source>
+        <target>Zeichen</target>
+      </trans-unit>
+      <trans-unit id="js.outsideRange" approved="yes">
+        <source>outside the recommended range</source>
+        <target>außerhalb der empfohlenen Länge</target>
+      </trans-unit>
+      <trans-unit id="js.copy" approved="yes">
+        <source>Copy</source>
+        <target>Kopieren</target>
+      </trans-unit>
+      <trans-unit id="js.copied" approved="yes">
+        <source>Copied to clipboard.</source>
+        <target>In die Zwischenablage kopiert.</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.readability.unsupportedLanguage" approved="yes">
+        <source>Readability is only measured for German pages so far (page language: %s).</source>
+        <target>Die Verständlichkeit wird bisher nur für deutsche Seiten gemessen (Seitensprache: %s).</target>
+      </trans-unit>
+      <trans-unit id="check.a11y.sentenceLength.unsupportedLanguage" approved="yes">
+        <source>Sentence length is only measured for German pages so far (page language: %s).</source>
+        <target>Die Satzlänge wird bisher nur für deutsche Seiten gemessen (Seitensprache: %s).</target>
+      </trans-unit>
+      <trans-unit id="check.geo.structuredDataConsistency.unsupportedLanguage" approved="yes">
+        <source>Dates are only compared on German pages so far (page language: %s).</source>
+        <target>Datumsangaben werden bisher nur auf deutschen Seiten abgeglichen (Seitensprache: %s).</target>
+      </trans-unit>
+      <trans-unit id="module.noAccess" approved="yes">
+        <source>You do not have access to this page.</source>
+        <target>Sie haben keinen Zugriff auf diese Seite.</target>
+      </trans-unit>
+      <trans-unit id="panel.openModule" approved="yes">
+        <source>Full report</source>
+        <target>Vollständiger Bericht</target>
+      </trans-unit>
+      <trans-unit id="panel.notAnalysed" approved="yes">
+        <source>This page has not been checked yet.</source>
+        <target>Diese Seite wurde noch nicht geprüft.</target>
+      </trans-unit>
+      <trans-unit id="panel.noProblems" approved="yes">
+        <source>No problems found.</source>
+        <target>Keine Probleme gefunden.</target>
+      </trans-unit>
+      <trans-unit id="panel.title" approved="yes">
+        <source>Page quality</source>
+        <target>Seitenqualität</target>
+      </trans-unit>
+      <trans-unit id="panel.staleWarning" approved="yes">
+        <source>The page was changed after the last check. These values describe an older state.</source>
+        <target>Die Seite wurde nach der letzten Prüfung geändert. Die Werte beziehen sich auf einen älteren Stand.</target>
+      </trans-unit>
+      <trans-unit id="panel.languageComparison" approved="yes">
+        <source>Please select a single language for the quality analysis.</source>
+        <target>Für die Qualitätsanalyse bitte eine einzelne Sprache auswählen.</target>
+      </trans-unit>
+      <trans-unit id="module.errors" approved="yes">
+        <source>%s checks failed</source>
+        <target>%s Prüfungen fehlgeschlagen</target>
+      </trans-unit>
+      <trans-unit id="status.success" approved="yes">
+        <source>Good</source>
+        <target>Gut</target>
+      </trans-unit>
+      <trans-unit id="status.warning" approved="yes">
+        <source>Room for improvement</source>
+        <target>Verbesserungswürdig</target>
+      </trans-unit>
+      <trans-unit id="status.danger" approved="yes">
+        <source>Needs work</source>
+        <target>Handlungsbedarf</target>
+      </trans-unit>
+      <trans-unit id="status.unknown" approved="yes">
+        <source>Not measurable</source>
+        <target>Nicht messbar</target>
+      </trans-unit>
+      <trans-unit id="panel.showDetails" approved="yes">
+        <source>Show details</source>
+        <target>Details anzeigen</target>
+      </trans-unit>
+      <trans-unit id="panel.hideDetails" approved="yes">
+        <source>Hide details</source>
+        <target>Details ausblenden</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.title" approved="yes">
+        <source>Main topic</source>
+        <target>Hauptthema</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.help" approved="yes">
+        <source>Title, headline and introduction are where a visitor - and a search engine or an answer engine quoting the page - decides what the page is about. The main topic belongs there.</source>
+        <target>Titel, Überschrift und Einleitung sind die Stellen, an denen ein Besucher — und eine Suchmaschine oder ein Antwortsystem, das die Seite zitiert — entscheidet, worum es geht. Dort gehört das Hauptthema hin.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.notSet" approved="yes">
+        <source>No main topic set for this page.</source>
+        <target>Für diese Seite ist kein Hauptthema hinterlegt.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.missingOnKeyPage" approved="yes">
+        <source>This is a key page, but no main topic has been set.</source>
+        <target>Dies ist eine wichtige Seite, es ist aber kein Hauptthema hinterlegt.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.ok" approved="yes">
+        <source>The main topic &quot;%s&quot; appears everywhere it counts.</source>
+        <target>Das Hauptthema „%s&quot; steht überall, wo es zählt.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.missing" approved="yes">
+        <source>The main topic &quot;%s&quot; appears neither in the title, the headline nor the introduction.</source>
+        <target>Das Hauptthema „%s&quot; steht weder im Titel noch in der Überschrift noch in der Einleitung.</target>
+      </trans-unit>
+      <trans-unit id="check.seo.focusTopic.partial" approved="yes">
+        <source>The main topic &quot;%s&quot; is missing in: %s.</source>
+        <target>Das Hauptthema „%s&quot; fehlt in: %s.</target>
+      </trans-unit>
+      <trans-unit id="place.title" approved="yes">
+        <source>page title</source>
+        <target>Seitentitel</target>
+      </trans-unit>
+      <trans-unit id="place.headline" approved="yes">
+        <source>headline</source>
+        <target>Überschrift</target>
+      </trans-unit>
+      <trans-unit id="place.introduction" approved="yes">
+        <source>introduction</source>
+        <target>Einleitung</target>
+      </trans-unit>
+      <trans-unit id="place.description" approved="yes">
+        <source>meta description</source>
+        <target>Meta-Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="place.subheadings" approved="yes">
+        <source>subheadings</source>
+        <target>Zwischenüberschriften</target>
+      </trans-unit>
+      <trans-unit id="place.url" approved="yes">
+        <source>page address</source>
+        <target>Seitenadresse</target>
+      </trans-unit>
+      <trans-unit id="panel.cornerstone" approved="yes">
+        <source>Key page</source>
+        <target>Wichtige Seite</target>
+      </trans-unit>
+      <trans-unit id="serp.heading" approved="yes">
+        <source>Search result preview</source>
+        <target>Suchergebnis-Vorschau</target>
+      </trans-unit>
+      <trans-unit id="serp.noTitle" approved="yes">
+        <source>(no page title)</source>
+        <target>(kein Seitentitel)</target>
+      </trans-unit>
+      <trans-unit id="serp.noDescription" approved="yes">
+        <source>No meta description: the search engine picks a passage itself, probably something like the text above.</source>
+        <target>Keine Meta-Beschreibung: Die Suchmaschine wählt selbst einen Ausschnitt, vermutlich etwa den Text darüber.</target>
+      </trans-unit>
+      <trans-unit id="serp.notAvailable" approved="yes">
+        <source>The preview appears after the next check of this page.</source>
+        <target>Die Vorschau erscheint nach der nächsten Prüfung dieser Seite.</target>
+      </trans-unit>
+      <trans-unit id="js.loadingHint" approved="yes">
+        <source>This can take up to a minute the first time, while the model is being loaded.</source>
+        <target>Beim ersten Aufruf kann das bis zu einer Minute dauern, weil das Modell erst geladen wird.</target>
+      </trans-unit>
+      <trans-unit id="js.suggestionsHeading" approved="yes">
+        <source>Suggestions</source>
+        <target>Vorschläge</target>
+      </trans-unit>
+      <trans-unit id="js.editDescription" approved="yes">
+        <source>Edit meta description</source>
+        <target>Meta-Beschreibung bearbeiten</target>
+      </trans-unit>
+      <trans-unit id="js.aiNote" approved="yes">
+        <source>Suggestions come from the configured AI service and are not saved automatically. Please check before use.</source>
+        <target>Die Vorschläge stammen vom konfigurierten KI-Dienst und werden nicht automatisch gespeichert. Bitte vor der Übernahme prüfen.</target>
+      </trans-unit>
+      <trans-unit id="js.copyManually" approved="yes">
+        <source>One-click copy needs HTTPS. The text is selected - press Ctrl+C.</source>
+        <target>Kopieren per Knopf braucht HTTPS. Der Text ist markiert — bitte Strg+C drücken.</target>
+      </trans-unit>
+      <trans-unit id="format.decimalSeparator" approved="yes">
+        <source>.</source>
+        <target>,</target>
+      </trans-unit>
+      <trans-unit id="format.thousandsSeparator" approved="yes">
+        <source>,</source>
+        <target>.</target>
+      </trans-unit>
+      <trans-unit id="section.navigation" approved="yes">
+        <source>Sections of this report</source>
+        <target>Abschnitte dieses Berichts</target>
+      </trans-unit>
+      <trans-unit id="section.quality" approved="yes">
+        <source>Quality</source>
+        <target>Qualität</target>
+      </trans-unit>
+      <trans-unit id="section.performance" approved="yes">
+        <source>Performance</source>
+        <target>Performance</target>
+      </trans-unit>
+      <trans-unit id="section.search" approved="yes">
+        <source>Google Search</source>
+        <target>Google-Suche</target>
+      </trans-unit>
+      <trans-unit id="performance.period" approved="yes">
+        <source>Period %s to %s</source>
+        <target>Zeitraum %s bis %s</target>
+      </trans-unit>
+      <trans-unit id="performance.updated" approved="yes">
+        <source>Last updated: %s</source>
+        <target>Zuletzt aktualisiert: %s</target>
+      </trans-unit>
+      <trans-unit id="performance.stale" approved="yes">
+        <source>These figures have not been updated for several days. Is the scheduler task pagequality:metrics running?</source>
+        <target>Diese Zahlen wurden seit mehreren Tagen nicht aktualisiert. Läuft der Scheduler-Task pagequality:metrics?</target>
+      </trans-unit>
+      <trans-unit id="performance.noData" approved="yes">
+        <source>No performance data for this page yet.</source>
+        <target>Für diese Seite liegen noch keine Performance-Daten vor.</target>
+      </trans-unit>
+      <trans-unit id="performance.loadFailed" approved="yes">
+        <source>The performance data could not be loaded. The quality report is not affected.</source>
+        <target>Die Performance-Daten konnten nicht geladen werden. Der Qualitätsbericht ist davon nicht betroffen.</target>
+      </trans-unit>
+      <trans-unit id="performance.notInScores" approved="yes">
+        <source>These figures show whether the page is used and found. They do not feed into the quality scores.</source>
+        <target>Diese Zahlen zeigen, ob die Seite genutzt und gefunden wird. In die Qualitätswerte fließen sie nicht ein.</target>
+      </trans-unit>
+      <trans-unit id="performance.comparedTo" approved="yes">
+        <source>compared with the previous period</source>
+        <target>gegenüber dem Vorzeitraum</target>
+      </trans-unit>
+      <trans-unit id="provider.matomo" approved="yes">
+        <source>Matomo</source>
+        <target>Matomo</target>
+      </trans-unit>
+      <trans-unit id="provider.search-console" approved="yes">
+        <source>Google Search</source>
+        <target>Google-Suche</target>
+      </trans-unit>
+      <trans-unit id="providerStatus.no_data" approved="yes">
+        <source>No data for this page in the period.</source>
+        <target>Für diese Seite gibt es im Zeitraum keine Daten.</target>
+      </trans-unit>
+      <trans-unit id="providerStatus.error" approved="yes">
+        <source>Currently unavailable.</source>
+        <target>Derzeit nicht verfügbar.</target>
+      </trans-unit>
+      <trans-unit id="providerStatus.details" approved="yes">
+        <source>Technical details</source>
+        <target>Technische Details</target>
+      </trans-unit>
+      <trans-unit id="figure.pageviews" approved="yes">
+        <source>Page views</source>
+        <target>Seitenaufrufe</target>
+      </trans-unit>
+      <trans-unit id="figure.entries" approved="yes">
+        <source>Entries</source>
+        <target>Einstiege</target>
+      </trans-unit>
+      <trans-unit id="figure.avgTime" approved="yes">
+        <source>Avg. time on page</source>
+        <target>Ø Zeit auf der Seite</target>
+      </trans-unit>
+      <trans-unit id="figure.impressions" approved="yes">
+        <source>Impressions</source>
+        <target>Impressionen</target>
+      </trans-unit>
+      <trans-unit id="figure.clicks" approved="yes">
+        <source>Clicks</source>
+        <target>Klicks</target>
+      </trans-unit>
+      <trans-unit id="figure.ctr" approved="yes">
+        <source>Click-through rate</source>
+        <target>Klickrate</target>
+      </trans-unit>
+      <trans-unit id="figure.position" approved="yes">
+        <source>Avg. position</source>
+        <target>Ø Position</target>
+      </trans-unit>
+      <trans-unit id="trend.percent" approved="yes">
+        <source>%s %%</source>
+        <target>%s %%</target>
+      </trans-unit>
+      <trans-unit id="trend.points" approved="yes">
+        <source>%s pts</source>
+        <target>%s Pkt.</target>
+      </trans-unit>
+      <trans-unit id="trend.positionBetter" approved="yes">
+        <source>%s places up</source>
+        <target>%s Plätze besser</target>
+      </trans-unit>
+      <trans-unit id="trend.positionWorse" approved="yes">
+        <source>%s places down</source>
+        <target>%s Plätze schlechter</target>
+      </trans-unit>
+      <trans-unit id="trend.new" approved="yes">
+        <source>new</source>
+        <target>neu</target>
+      </trans-unit>
+      <trans-unit id="trend.unchanged" approved="yes">
+        <source>unchanged</source>
+        <target>unverändert</target>
+      </trans-unit>
+      <trans-unit id="queries.title" approved="yes">
+        <source>Top search queries</source>
+        <target>Top-Suchanfragen</target>
+      </trans-unit>
+      <trans-unit id="queries.query" approved="yes">
+        <source>Search query</source>
+        <target>Suchanfrage</target>
+      </trans-unit>
+      <trans-unit id="queries.note" approved="yes">
+        <source>The most frequent queries, not a complete list: Google omits rare queries for privacy reasons.</source>
+        <target>Die häufigsten Suchanfragen, keine vollständige Liste: Google lässt seltene Anfragen aus Datenschutzgründen weg.</target>
+      </trans-unit>
+      <trans-unit id="insights.title" approved="yes">
+        <source>Hints</source>
+        <target>Hinweise</target>
+      </trans-unit>
+      <trans-unit id="insight.lowClickThroughRate" approved="yes">
+        <source>The page is shown often in Google, but clicked comparatively rarely. Check the page title and the meta description.</source>
+        <target>Die Seite wird häufig in Google angezeigt, aber vergleichsweise selten angeklickt. Prüfen Sie Seitentitel und Meta-Beschreibung.</target>
+      </trans-unit>
+      <trans-unit id="insight.strikingDistance" approved="yes">
+        <source>The page has potential for better rankings: it appears often, mostly between positions 5 and 15.</source>
+        <target>Die Seite hat Potenzial für bessere Platzierungen: Sie erscheint häufig, meist zwischen Platz 5 und 15.</target>
+      </trans-unit>
+      <trans-unit id="insight.searchTrafficWithWeakSeo" approved="yes">
+        <source>This page receives a lot of traffic from Google. Improving its SEO score (currently %s) is a particularly high priority here.</source>
+        <target>Diese Seite erhält viele Zugriffe über Google. Verbesserungen am SEO-Wert (derzeit %s) haben hier besonders hohe Priorität.</target>
+      </trans-unit>
+      <trans-unit id="insight.keyPageFewViews" approved="yes">
+        <source>This page is marked as a key page, but it is visited only rarely.</source>
+        <target>Diese Seite ist als wichtige Seite markiert, wird aber nur selten aufgerufen.</target>
+      </trans-unit>
+      <trans-unit id="insight.canonicalElsewhere" approved="yes">
+        <source>The canonical URL of this page points to another page. Search data for this content therefore appears under that page.</source>
+        <target>Die Canonical-URL dieser Seite verweist auf eine andere Seite. Suchdaten zu diesem Inhalt erscheinen deshalb bei der Zielseite.</target>
+      </trans-unit>
+      <trans-unit id="performance.providerUpdated" approved="yes">
+        <source>As of %s</source>
+        <target>Stand: %s</target>
+      </trans-unit>
+      <trans-unit id="providerStatus.not_returned" approved="yes">
+        <source>Search Console did not return this page in the period. On very large sites this is not proof of zero impressions: the answer was cut off at the row limit.</source>
+        <target>Die Search Console hat diese Seite im Zeitraum nicht zurückgegeben. Bei sehr großen Auftritten ist das kein Beleg für null Impressionen: Die Antwort wurde am Zeilenlimit abgeschnitten.</target>
+      </trans-unit>
+      <trans-unit id="module.title" approved="yes">
+        <source>Page quality</source>
+        <target>Seitenqualität</target>
+      </trans-unit>
+      <trans-unit id="pending.title" approved="yes">
+        <source>This page has not been checked yet</source>
+        <target>Diese Seite wurde noch nicht geprüft</target>
+      </trans-unit>
+      <trans-unit id="pending.body" approved="yes">
+        <source>The check starts automatically. The page is fetched once in full; for extensive pages this can take a while.</source>
+        <target>Die Prüfung startet automatisch. Dabei wird die Seite einmal vollständig abgerufen; bei umfangreichen Seiten kann das eine Weile dauern.</target>
+      </trans-unit>
+      <trans-unit id="table.status" approved="yes">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="table.finding" approved="yes">
+        <source>Finding</source>
+        <target>Befund</target>
+      </trans-unit>
+      <trans-unit id="table.action" approved="yes">
+        <source>Action</source>
+        <target>Aktion</target>
+      </trans-unit>
+      <trans-unit id="module.timings" approved="yes">
+        <source>The last check took %1$s s: fetching the page %2$s s (%3$s requests), checking %4$s s.</source>
+        <target>Die letzte Prüfung dauerte %1$s s: Abruf der Seite %2$s s (%3$s Anfragen), Prüfung %4$s s.</target>
+      </trans-unit>
+      <trans-unit id="js.analysingSlow" approved="yes">
+        <source>This page takes longer than usual. The duration depends on how fast TYPO3 delivers the page.</source>
+        <target>Diese Seite braucht länger als üblich. Die Dauer hängt davon ab, wie schnell TYPO3 die Seite ausliefert.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    The traffic light is a dot plus the status in words. Colour alone would
+    fail WCAG 1.4.1 - which this very panel measures on other people's pages.
+-->
+<ul class="ue-pagequality-scores">
+    <f:for each="{dimensions}" as="dimension">
+        <li class="ue-pagequality-score ue-pagequality-score--{f:if(condition: dimension.reliable, then: dimension.scoreClass, else: 'unknown')}">
+            <p class="ue-pagequality-score__head">
+                <span class="ue-pagequality-light" aria-hidden="true"></span>
+                <span class="ue-pagequality-score__label">
+                    <f:translate key="{dimension.labelKey}" />
+                </span>
+            </p>
+
+            <f:if condition="{dimension.reliable}">
+                <f:then>
+                    <p class="ue-pagequality-score__value">
+                        <span aria-hidden="true">{dimension.score}</span>
+                        <span class="visually-hidden">
+                            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.score" />
+                            {dimension.score} / 100
+                        </span>
+                    </p>
+                    <p class="ue-pagequality-score__status">
+                        <f:translate key="{dimension.statusKey}" />
+                    </p>
+                    <span class="ue-pagequality-bar" aria-hidden="true">
+                        <span class="ue-pagequality-bar__fill" style="width: {dimension.score}%"></span>
+                    </span>
+                </f:then>
+                <f:else>
+                    <!--
+                        A dimension with a broken check shows no number at all.
+                        Printing one computed from the checks that happened to
+                        survive would turn a defect into a pass.
+                    -->
+                    <p class="ue-pagequality-score__value ue-pagequality-score__value--unknown">—</p>
+                    <p class="ue-pagequality-score__status">
+                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.scoreIncomplete" />
+                    </p>
+                </f:else>
+            </f:if>
+        </li>
+    </f:for>
+</ul>
+</html>

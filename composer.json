@@ -1,0 +1,100 @@
+{
+    "name": "ahobitt/pagequality",
+    "type": "typo3-cms-extension",
+    "description": "Page Quality Assistant - SEO, GEO and accessibility checks for editors, with optional on-premise AI suggestions.",
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "SEO",
+        "GEO",
+        "accessibility",
+        "readability",
+        "structured data",
+        "Matomo",
+        "Search Console",
+        "Ollama"
+    ],
+    "homepage": "https://github.com/ahobitt/typo3_pagequality",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "ahobitt",
+            "homepage": "https://github.com/ahobitt",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/ahobitt/typo3_pagequality/issues",
+        "source": "https://github.com/ahobitt/typo3_pagequality"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-dom": "*",
+        "ext-json": "*",
+        "ext-libxml": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "psr/http-message": "^1.1 || ^2.0",
+        "psr/log": "^3.0",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-fluid": "^14.3",
+        "typo3/cms-frontend": "^14.3",
+        "typo3/cms-seo": "^14.3"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "ssch/typo3-rector": "^3.0",
+        "typo3/cms-linkvalidator": "^14.3",
+        "typo3/coding-standards": "^0.8",
+        "typo3/testing-framework": "^9.0"
+    },
+    "suggest": {
+        "typo3/cms-linkvalidator": "Enables the broken link check (reads existing linkvalidator results)",
+        "typo3/cms-scheduler": "Runs the analysis and the metrics import in the background"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ahobitt\\PageQuality\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ahobitt\\PageQuality\\Tests\\": "Tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "ue_pagequality",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    },
+    "scripts": {
+        "ci:php:cs": "php-cs-fixer fix --dry-run --diff",
+        "ci:php:stan": "phpstan analyse --no-progress",
+        "ci:tests:unit": "phpunit -c Build/phpunit/UnitTests.xml",
+        "ci:tests:functional": "phpunit -c Build/phpunit/FunctionalTests.xml",
+        "ci": [
+            "@ci:php:cs",
+            "@ci:php:stan",
+            "@ci:tests:unit"
+        ],
+        "ci:full": [
+            "@ci",
+            "@ci:tests:functional"
+        ],
+        "fix:php:cs": "php-cs-fixer fix"
+    }
+}

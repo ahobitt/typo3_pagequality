@@ -1,0 +1,153 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <!--
+        Built from the backend's own components - infoboxes, core status
+        icons, cards and the striped table of the Reports module - so the
+        module reads like the rest of TYPO3 rather than like a separate tool.
+    -->
+    <div class="ue-pagequality ue-pagequality-module"
+         data-page-uid="{report.pageUid}"
+         data-language-id="{report.languageId}"
+         data-analyse-route="ue_pagequality_analyse"
+         data-ai-available="{f:if(condition: aiAvailable, then: '1', else: '0')}">
+
+        <h1><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.title" /></h1>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+            <button type="button" class="btn btn-default" data-action="analyse">
+                <core:icon identifier="actions-refresh" size="small" />
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.reanalyse" />
+            </button>
+            <span class="text-body-secondary">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.analysedAt" arguments="{0: analysedAtFormatted}" />
+            </span>
+        </div>
+
+        <f:render partial="AnalysisProgress" />
+
+        <f:if condition="{stale}">
+            <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::WARNING')}">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.staleWarning" />
+            </f:be.infobox>
+        </f:if>
+
+        <f:if condition="{report.renderedFromPreview}">
+            <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::INFO')}">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.previewNotice" />
+            </f:be.infobox>
+        </f:if>
+
+        <f:if condition="{performance}">
+            <nav class="mb-3" aria-label="{f:translate(key: 'LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.navigation')}">
+                <a href="#ue-pagequality-quality"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.quality" /></a>
+                <span aria-hidden="true">·</span>
+                <a href="#ue-pagequality-usage"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.performance" /></a>
+                <f:if condition="{performance.hasSearchConsole}">
+                    <span aria-hidden="true">·</span>
+                    <a href="#ue-pagequality-search"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.search" /></a>
+                </f:if>
+            </nav>
+        </f:if>
+
+        <h2 id="ue-pagequality-quality"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.quality" /></h2>
+
+        <div class="row g-3 mb-4">
+            <f:for each="{report.dimensions}" as="dimension">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title h5"><f:translate key="{dimension.labelKey}" /></h3>
+                            <f:if condition="{dimension.reliable}">
+                                <f:then>
+                                    <p class="fs-2 fw-bold mb-1">{dimension.score}<span class="fs-6 fw-normal text-body-secondary"> / 100</span></p>
+                                    <p class="mb-0">
+                                        <f:switch expression="{dimension.scoreClass}">
+                                            <f:case value="success"><core:icon identifier="status-dialog-ok" size="small" /></f:case>
+                                            <f:case value="warning"><core:icon identifier="status-dialog-warning" size="small" /></f:case>
+                                            <f:defaultCase><core:icon identifier="status-dialog-error" size="small" /></f:defaultCase>
+                                        </f:switch>
+                                        <f:translate key="{dimension.statusKey}" />
+                                    </p>
+                                </f:then>
+                                <f:else>
+                                    <p class="fs-2 fw-bold mb-1 text-body-secondary">–</p>
+                                    <p class="mb-0">
+                                        <core:icon identifier="status-dialog-information" size="small" />
+                                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.scoreIncomplete" />
+                                    </p>
+                                </f:else>
+                            </f:if>
+                        </div>
+                    </div>
+                </div>
+            </f:for>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <f:render partial="SearchPreview" arguments="{snippet: report.snippet}" />
+            </div>
+        </div>
+
+        <f:for each="{report.dimensions}" as="dimension">
+            <h3 class="mt-4"><f:translate key="{dimension.labelKey}" /></h3>
+            <f:render partial="FindingTable" arguments="{findings: dimension.results, aiAvailable: aiAvailable}" />
+        </f:for>
+
+        <f:if condition="{performance}">
+            <h2 id="ue-pagequality-usage" class="ue-pagequality-section-heading">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.performance" />
+            </h2>
+            <f:if condition="{performance.available}">
+                <f:then>
+                    <f:render partial="MetricsMeta" arguments="{performance: performance}" />
+                    <p class="ue-pagequality-performance__note">
+                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.notInScores" />
+                    </p>
+                    <f:for each="{performance.providers}" as="provider">
+                        <f:if condition="{provider.identifier} == 'matomo'">
+                            <f:render partial="MetricsProvider" arguments="{provider: provider}" />
+                        </f:if>
+                    </f:for>
+
+                    <!-- Only with Search Console data: an empty "Google Search" section would say nothing. -->
+                    <f:if condition="{performance.hasSearchConsole}">
+                        <h2 id="ue-pagequality-search" class="ue-pagequality-section-heading">
+                            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.search" />
+                        </h2>
+                        <f:for each="{performance.providers}" as="provider">
+                            <f:if condition="{provider.identifier} == 'search-console'">
+                                <f:render partial="MetricsProvider" arguments="{provider: provider}" />
+                                <f:render partial="MetricsQueries" arguments="{queries: provider.queries, compact: 0, limit: 10}" />
+                            </f:if>
+                        </f:for>
+                    </f:if>
+                    <f:render partial="MetricsInsights" arguments="{insights: performance.insights}" />
+                </f:then>
+                <f:else>
+                    <p class="ue-pagequality-note">
+                        <f:if condition="{performance.loadFailed}">
+                            <f:then><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.loadFailed" /></f:then>
+                            <f:else><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.noData" /></f:else>
+                        </f:if>
+                    </p>
+                </f:else>
+            </f:if>
+        </f:if>
+
+        <f:if condition="{report.timings}">
+            <!--
+                How long the last analysis took, split into fetching the page and
+                checking it. When an analysis is slow, this shows whether the page
+                renders slowly or the checks do.
+            -->
+            <p class="text-body-secondary small mt-4">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.timings"
+                             arguments="{0: report.timings.total, 1: report.timings.fetch, 2: report.timings.requestCount, 3: report.timings.checks}" />
+            </p>
+        </f:if>
+    </div>
+</f:section>
+</html>

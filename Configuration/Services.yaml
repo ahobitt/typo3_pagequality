@@ -1,0 +1,76 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  _instanceof:
+    Ahobitt\PageQuality\Check\CheckInterface:
+      tags: ['ue_pagequality.check']
+    Ahobitt\PageQuality\Analysis\Readability\ReadabilityProfileInterface:
+      tags: ['ue_pagequality.readability_profile']
+    Ahobitt\PageQuality\Analytics\AnalyticsProviderInterface:
+      tags: ['ue_pagequality.analytics_provider']
+
+  Ahobitt\PageQuality\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Enum/*'
+      - '../Classes/Model/*'
+      - '../Classes/Exception/*'
+      - '../Classes/Analytics/Model/*'
+      # Value object and static rule, built where needed rather than injected.
+      - '../Classes/Analysis/RedirectTargetPolicy.php'
+      - '../Classes/Analysis/AnalysablePageType.php'
+
+  # All tagged checks are handed to the analyzer. Adding a check means adding a
+  # class implementing CheckInterface - no configuration change required.
+  Ahobitt\PageQuality\Analysis\PageAnalyzer:
+    arguments:
+      $checks: !tagged_iterator 'ue_pagequality.check'
+
+  # One class per analytics source (storage and display also need extending, see the interface).
+  Ahobitt\PageQuality\Analytics\MetricsCollector:
+    arguments:
+      $providers: !tagged_iterator 'ue_pagequality.analytics_provider'
+
+  # One profile per language; adding a language means adding one class.
+  Ahobitt\PageQuality\Analysis\ReadabilityAnalyzer:
+    arguments:
+      $profiles: !tagged_iterator 'ue_pagequality.readability_profile'
+
+  cache.ue_pagequality:
+    class: TYPO3\CMS\Core\Cache\Frontend\FrontendInterface
+    factory: ['@TYPO3\CMS\Core\Cache\CacheManager', 'getCache']
+    arguments: ['ue_pagequality']
+
+  Ahobitt\PageQuality\Ai\OllamaSuggestionProvider:
+    arguments:
+      $cache: '@cache.ue_pagequality'
+
+  Ahobitt\PageQuality\Ai\SuggestionProviderInterface:
+    alias: Ahobitt\PageQuality\Ai\OllamaSuggestionProvider
+
+  Ahobitt\PageQuality\Analysis\PageDocumentFactoryInterface:
+    alias: Ahobitt\PageQuality\Analysis\PageDocumentFactory
+
+  Ahobitt\PageQuality\Command\AnalyzePagesCommand:
+    tags:
+      - name: 'console.command'
+        command: 'pagequality:analyse'
+        description: 'Analyse pages of a site and store their quality report'
+        schedulable: true
+
+  Ahobitt\PageQuality\Command\UpdateMetricsCommand:
+    tags:
+      - name: 'console.command'
+        command: 'pagequality:metrics'
+        description: 'Fetch page metrics from Matomo and Search Console and store them'
+        schedulable: true
+
+  Ahobitt\PageQuality\Command\SuggestDescriptionCommand:
+    tags:
+      - name: 'console.command'
+        command: 'pagequality:suggest'
+        description: 'Ask the AI model for meta description suggestions and show the raw exchange'
+        schedulable: false

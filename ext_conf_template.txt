@@ -1,0 +1,68 @@
+# cat=analysis; type=int+; label=HTTP timeout in seconds when rendering a page for analysis
+analysis.requestTimeout = 15
+
+# cat=ai/enable/010; type=boolean; label=Enable AI suggestions: Master switch. When disabled, no request ever leaves TYPO3.
+ai.enabled = 0
+
+# cat=ai/enable/020; type=string; label=Base URL: Base URL of the OpenAI-compatible endpoint, e.g. https://ollama.example.org
+ai.baseUrl =
+
+# cat=ai/enable/030; type=string; label=Text model: Model identifier used for meta description suggestions
+ai.textModel =
+
+# cat=ai/enable/032; type=string; label=Site description: Who the website belongs to, added to the prompt, e.g. "Website of a German university" or "Universitaet Erfurt, a public university in Thuringia". Leave empty for a neutral prompt
+ai.siteDescription =
+
+# cat=ai/enable/035; type=options[Ollama native API (recommended)=ollama,OpenAI compatible API=openai]; label=API mode: "ollama" can switch off the thinking mode of models such as Gemma 4, which otherwise return an empty answer over the OpenAI compatible endpoint
+ai.apiMode = ollama
+
+# cat=ai/enable/036; type=int+; label=Context length: Tokens per request (native API only). Ollama's default is small enough to cut longer pages off silently
+ai.contextLength = 8192
+
+# cat=ai/enable/037; type=int+; label=Maximum answer length in tokens
+ai.maxTokens = 1000
+
+# cat=ai/enable/040; type=int+; label=Request timeout in seconds: Local models can be slow on a cold start
+ai.requestTimeout = 60
+
+# cat=ai/enable/050; type=string; label=Bearer token: Leave empty and provide the environment variable UE_PAGEQUALITY_AI_TOKEN instead
+ai.token =
+
+# cat=ai/enable/060; type=int+; label=Rate limit: Maximum number of AI requests per backend user per hour
+ai.rateLimit = 30
+
+# cat=analytics/enable/010; type=boolean; label=Enable analytics: Master switch for Matomo and Search Console. Metrics never feed into the quality scores.
+analytics.enabled = 0
+
+# cat=analytics/enable/020; type=int+; label=Period in days: Length of the reporting period, compared with the same length directly before
+analytics.periodDays = 28
+
+# cat=analytics/enable/025; type=int; label=History in days: Older periods are removed after each metrics run. 0 keeps everything
+analytics.retentionDays = 365
+
+# cat=analytics/enable/030; type=int+; label=Delay in days: Days between today and the end of the period. Search Console publishes with two to three days delay
+analytics.lagDays = 3
+
+# cat=analytics/matomo/010; type=boolean; label=Enable Matomo: The token is read from the environment variable UE_PAGEQUALITY_MATOMO_TOKEN, never from here
+analytics.matomo.enabled = 0
+
+# cat=analytics/matomo/020; type=string; label=Matomo base URL: e.g. https://matomo.example.org
+analytics.matomo.baseUrl =
+
+# cat=analytics/matomo/030; type=int+; label=Matomo site id
+analytics.matomo.siteId =
+
+# cat=analytics/matomo/040; type=int+; label=Matomo request timeout in seconds
+analytics.matomo.requestTimeout = 30
+
+# cat=analytics/searchConsole/110; type=boolean; label=Enable Search Console
+analytics.searchConsole.enabled = 0
+
+# cat=analytics/searchConsole/120; type=string; label=Search Console property: e.g. https://www.example.org/ or sc-domain:example.org
+analytics.searchConsole.property =
+
+# cat=analytics/searchConsole/130; type=int+; label=Search Console request timeout in seconds
+analytics.searchConsole.requestTimeout = 30
+
+# cat=analytics/searchConsole/140; type=int; label=Top search queries per page: Off by default (0). Search terms are texts people typed and can contain names; switch on only after agreeing it with data protection
+analytics.searchConsole.maxQueries = 0

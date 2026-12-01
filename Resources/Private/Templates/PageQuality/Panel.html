@@ -1,0 +1,161 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    One line by default. The panel sits between the editor and the content they
+    came to edit, so the three values are the whole first impression; everything
+    else lives behind a native disclosure that needs no JavaScript and is
+    keyboard operable out of the box.
+-->
+<section class="ue-pagequality ue-pagequality-panel"
+         data-page-uid="{pageUid}"
+         data-language-id="{languageId}"
+         data-analyse-route="ue_pagequality_analyse_page">
+
+    <f:if condition="{comparingLanguages}">
+        <f:then>
+            <p class="ue-pagequality-bar-row">
+                <span class="ue-pagequality-bar-row__title">
+                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.title" />
+                </span>
+                <span class="ue-pagequality-bar-row__note">
+                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.languageComparison" />
+                </span>
+            </p>
+        </f:then>
+
+        <f:else>
+            <f:if condition="{report}">
+                <f:then>
+                    <details class="ue-pagequality-disclosure">
+                        <summary class="ue-pagequality-bar-row">
+                            <span class="ue-pagequality-bar-row__title">
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.title" />
+                            </span>
+
+                            <f:if condition="{isCornerstone}">
+                                <span class="ue-pagequality-flag ue-pagequality-flag--key">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.cornerstone" />
+                                </span>
+                            </f:if>
+
+                            <span class="ue-pagequality-inline-scores">
+                                <f:for each="{report.dimensions}" as="dimension">
+                                    <span class="ue-pagequality-pill ue-pagequality-pill--{f:if(condition: dimension.reliable, then: dimension.scoreClass, else: 'unknown')}">
+                                        <span class="ue-pagequality-light ue-pagequality-light--small" aria-hidden="true"></span>
+                                        <span class="ue-pagequality-pill__label"><f:translate key="{dimension.labelKey}" /></span>
+                                        <span class="ue-pagequality-pill__value">
+                                            <f:if condition="{dimension.reliable}">
+                                                <f:then>{dimension.score}</f:then>
+                                                <f:else>—</f:else>
+                                            </f:if>
+                                        </span>
+                                        <!-- The colour never carries the meaning on its own. -->
+                                        <span class="visually-hidden">
+                                            <f:if condition="{dimension.reliable}">
+                                                <f:then><f:translate key="{dimension.statusKey}" /></f:then>
+                                                <f:else><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.scoreIncomplete" /></f:else>
+                                            </f:if>
+                                        </span>
+                                    </span>
+                                </f:for>
+                            </span>
+
+                            <f:if condition="{stale}">
+                                <span class="ue-pagequality-flag">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.stale" />
+                                </span>
+                            </f:if>
+
+                            <span class="ue-pagequality-bar-row__meta">
+                                <f:if condition="{languageTitle}">{languageTitle} ·</f:if>
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.analysedAt"
+                                             arguments="{0: analysedAtFormatted}" />
+                            </span>
+
+                            <!--
+                                Spelled out rather than left to the native marker:
+                                a small triangle is easy to miss, and the whole
+                                point of collapsing is that expanding stays obvious.
+                                Toggled purely in CSS through details[open].
+                            -->
+                            <span class="ue-pagequality-toggle">
+                                <span class="ue-pagequality-toggle__show">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.showDetails" />
+                                </span>
+                                <span class="ue-pagequality-toggle__hide">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.hideDetails" />
+                                </span>
+                            </span>
+                        </summary>
+
+                        <div class="ue-pagequality-disclosure__body">
+                            <f:render partial="SearchPreview" arguments="{snippet: report.snippet}" />
+
+                            <f:if condition="{stale}">
+                                <p class="ue-pagequality-note ue-pagequality-note--warning">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.staleWarning" />
+                                </p>
+                            </f:if>
+
+                            <p class="ue-pagequality-summary">
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.problems"
+                                             arguments="{0: report.problemCount}" />
+                                <span aria-hidden="true">·</span>
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.notices"
+                                             arguments="{0: report.noticeCount}" />
+                                <f:if condition="{report.errorCount} > 0">
+                                    <span aria-hidden="true">·</span>
+                                    <span class="ue-pagequality-summary__errors">
+                                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.errors"
+                                                     arguments="{0: report.errorCount}" />
+                                    </span>
+                                </f:if>
+                            </p>
+
+                            <f:if condition="{report.topFindings}">
+                                <f:then>
+                                    <f:render partial="FindingList"
+                                              arguments="{findings: report.topFindings, showHelp: 0, aiAvailable: 0}" />
+                                </f:then>
+                                <f:else>
+                                    <p class="ue-pagequality-note ue-pagequality-note--success">
+                                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.noProblems" />
+                                    </p>
+                                </f:else>
+                            </f:if>
+
+                            <f:if condition="{performance}">
+                                <f:render partial="Performance" arguments="{performance: performance}" />
+                            </f:if>
+
+                            <p class="ue-pagequality-actions">
+                                <a class="btn btn-default btn-sm" href="{analyseUri}" data-action="analyse">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.reanalyse" />
+                                </a>
+                                <a class="btn btn-link btn-sm" href="{moduleUri}">
+                                    <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.openModule" />
+                                </a>
+                            </p>
+                        </div>
+                    </details>
+                </f:then>
+
+                <f:else>
+                    <p class="ue-pagequality-bar-row">
+                        <span class="ue-pagequality-bar-row__title">
+                            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.title" />
+                        </span>
+                        <span class="ue-pagequality-bar-row__note">
+                            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:panel.notAnalysed" />
+                        </span>
+                        <a class="btn btn-default btn-sm" href="{analyseUri}" data-action="analyse">
+                            <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.analyse" />
+                        </a>
+                    </p>
+                </f:else>
+            </f:if>
+        </f:else>
+    </f:if>
+
+    <f:render partial="AnalysisProgress" />
+</section>
+</html>

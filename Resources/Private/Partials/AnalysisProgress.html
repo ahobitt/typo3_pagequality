@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Visible progress while a page is fetched and checked. Without it the only
+    sign of life was the backend's loading bar - and a wait of many seconds
+    looks like a hang. The counter is hidden from screen readers; announcing
+    every second would drown out everything else.
+-->
+<div class="ue-pagequality-progress" role="status" aria-live="polite" hidden="hidden">
+    <core:icon identifier="spinner-circle" size="small" />
+    <span class="ue-pagequality-progress__text"></span>
+    <span class="ue-pagequality-progress__elapsed" aria-hidden="true"></span>
+    <p class="ue-pagequality-progress__hint text-body-secondary" hidden="hidden"></p>
+</div>
+</html>

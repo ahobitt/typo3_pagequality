@@ -1,0 +1,51 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<!-- The backend's own table pattern, as in the Reports module: status icon and text, finding, action. -->
+<div class="table-fit">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th scope="col"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:table.status" /></th>
+                <th scope="col"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:table.finding" /></th>
+                <th scope="col" class="col-control"><span class="visually-hidden"><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:table.action" /></span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <f:for each="{findings}" as="finding">
+                <tr class="ue-pagequality-finding">
+                    <td class="text-nowrap">
+                        <f:switch expression="{finding.severity}">
+                            <f:case value="ok"><core:icon identifier="status-dialog-ok" size="small" /></f:case>
+                            <f:case value="notice"><core:icon identifier="status-dialog-warning" size="small" /></f:case>
+                            <f:case value="problem"><core:icon identifier="status-dialog-error" size="small" /></f:case>
+                            <f:case value="error"><core:icon identifier="status-dialog-error" size="small" /></f:case>
+                            <f:defaultCase><core:icon identifier="status-dialog-information" size="small" /></f:defaultCase>
+                        </f:switch>
+                        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:severity.{finding.severity}" />
+                    </td>
+                    <td class="ue-pagequality-finding__body">
+                        <strong><f:translate key="{finding.titleKey}" /></strong><br />
+                        <f:translate key="{finding.messageKey}" arguments="{finding.arguments}" />
+                        <details class="mt-1">
+                            <summary><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.why" /></summary>
+                            <p class="mb-0"><f:translate key="{finding.helpKey}" /></p>
+                        </details>
+                    </td>
+                    <td class="col-control text-nowrap">
+                        <f:if condition="{finding.editUri}">
+                            <a class="btn btn-default btn-sm" href="{finding.editUri}" data-edit-link="1">
+                                <core:icon identifier="actions-open" size="small" />
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.edit" />
+                            </a>
+                        </f:if>
+                        <f:if condition="{aiAvailable} && {finding.identifier} == 'seo.metaDescription'">
+                            <button type="button" class="btn btn-default btn-sm" data-action="suggest-description">
+                                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:module.suggestDescription" />
+                            </button>
+                        </f:if>
+                    </td>
+                </tr>
+            </f:for>
+        </tbody>
+    </table>
+</div>
+</html>

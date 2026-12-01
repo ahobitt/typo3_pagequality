@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<!--
+    Kept visibly apart from the quality scores: these numbers say whether a
+    page is used and found, not how good it is.
+-->
+<section class="ue-pagequality-performance" aria-labelledby="ue-pagequality-performance-heading">
+    <h3 id="ue-pagequality-performance-heading" class="ue-pagequality-performance__heading">
+        <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:section.performance" />
+    </h3>
+
+    <f:if condition="{performance.available}">
+        <f:then>
+            <f:render partial="MetricsMeta" arguments="{performance: performance}" />
+            <div class="ue-pagequality-providers">
+                <f:for each="{performance.providers}" as="provider">
+                    <f:render partial="MetricsProvider" arguments="{provider: provider}" />
+                </f:for>
+            </div>
+            <f:for each="{performance.providers}" as="provider">
+                <f:render partial="MetricsQueries" arguments="{queries: provider.queries, compact: 1, limit: 3}" />
+            </f:for>
+            <f:render partial="MetricsInsights" arguments="{insights: performance.insights}" />
+            <p class="ue-pagequality-performance__note">
+                <f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.notInScores" />
+            </p>
+        </f:then>
+        <f:else>
+            <p class="ue-pagequality-note">
+                <f:if condition="{performance.loadFailed}">
+                    <f:then><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.loadFailed" /></f:then>
+                    <f:else><f:translate key="LLL:EXT:ue_pagequality/Resources/Private/Language/locallang.xlf:performance.noData" /></f:else>
+                </f:if>
+            </p>
+        </f:else>
+    </f:if>
+</section>
+</html>

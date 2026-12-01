@@ -1,0 +1,9 @@
+"pages",,,,,,,,,
+,"uid","pid","sys_language_uid","l10n_parent","title","tx_yoastseo_focuskeyword","tx_yoastseo_cornerstone","tx_uepagequality_focus_keyphrase","tx_uepagequality_cornerstone"
+,1,0,0,0,"Studium","Studium in Erfurt",1,"",0
+,2,1,0,0,"Lehramt","Lehramt studieren",0,"",0
+,3,1,1,2,"Teacher training","study teacher training",1,"",0
+,4,1,0,0,"Schon gepflegt","Yoast-Wert",0,"Eigener Wert",0
+,5,1,1,1,"Studies","studies in Erfurt",0,"",0
+,6,1,0,0,"Selbst markiert","",0,"",1
+,7,1,0,0,"Langes Thema","Lehramt studieren in Erfurt mit allen Informationen zu Bewerbung Zulassung Studienverlauf Praxissemester Pruefungen und Referendariat im Freistaat",0,"",0
