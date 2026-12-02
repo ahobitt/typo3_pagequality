@@ -19,6 +19,8 @@ return [
         '.phpunit.cache',
         '.vscode',
         'build',
+        // Screenshots for GitHub and Packagist; not needed in an installation.
+        'Documentation/Images',
         'node_modules',
         'public',
         'tailor-version-artefact',

@@ -18,6 +18,28 @@ ins Sitepackage oder eine Schema-Extension; diese Extension prüft sie nur. Umge
 die Barrierefreiheits- und GEO-Prüfungen, die Vorschau versteckter Seiten und
 die Analyse des tatsächlich ausgelieferten HTML.
 
+## Screenshots
+
+![Seitenmodul mit einer Statuszeile zur Seitenqualität über den Inhaltselementen: Auffindbarkeit 35, Zitierfähigkeit 50, Barrierefreiheit 67, geprüfte Sprache und Zeitpunkt der letzten Prüfung](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/page-module-panel.png)
+
+*Im Seitenmodul: eine Statuszeile über dem Inhalt — drei Werte, die geprüfte Sprache, der Zeitpunkt der Prüfung.*
+
+![Aufgeklappte Statuszeile mit Suchergebnis-Vorschau, den vier dringendsten Befunden mit Link „Hier beheben“ sowie Seitenaufrufen, Einstiegen und Verweildauer aus Matomo](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/page-module-panel-details.png)
+
+*Aufgeklappt: Suchergebnis-Vorschau, die dringendsten Befunde mit direktem Link zum Feld und Nutzungszahlen aus Matomo — getrennt von den Werten.*
+
+![Backend-Modul Seitenqualität mit drei Wertekarten, der Suchergebnis-Vorschau und den ersten Befunden zur Auffindbarkeit mit den Schaltflächen „Hier beheben“ und „Beschreibung vorschlagen“](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/backend-module-report.png)
+
+*Der vollständige Bericht unter Inhalt → Seitenqualität.*
+
+![Drei Vorschläge des Sprachmodells für die Meta-Beschreibung, jeweils mit Zeichenzahl und Kopieren-Schaltfläche, dazu ein Link zum Feld Meta-Beschreibung](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/ai-meta-description-suggestions.png)
+
+*Vorschläge für die Meta-Beschreibung von einem selbst betriebenen Sprachmodell. Jeder wird gegen die empfohlene Länge geprüft; gespeichert wird nichts automatisch.*
+
+![Konsolenausgabe von pagequality:analyse für 23 Seitenversionen auf 13 Seiten: Tabellen der Seitenversionen mit den meisten Problemen und der langsamsten, mit Werten und Abrufzeiten](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/cli-bulk-analysis.png)
+
+*Massenanalyse auf der Kommandozeile, mit Abruf- und Gesamtzeit pro Seitenversion.*
+
 ## Anforderungen
 
 - TYPO3 ^14.3

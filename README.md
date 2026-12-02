@@ -18,6 +18,28 @@ only checks it. Yoast, in turn, lacks the accessibility and GEO checks, the
 preview of hidden pages and the analysis of the HTML that is actually
 delivered.
 
+## Screenshots
+
+![Page module with a page quality status line above the content elements: findability 35, citability 50, accessibility 67, the checked language and the time of the last analysis](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/page-module-panel.png)
+
+*In the page module: one status line above the content — three scores, the checked language, the time of the check.*
+
+![Expanded status line with a search result preview, the four most urgent findings with a "Fix this" link, and page views, entries and time on page from Matomo](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/page-module-panel-details.png)
+
+*Expanded: search result preview, the most urgent findings with a direct link to the field, and usage figures from Matomo — kept apart from the scores.*
+
+![Backend module Page Quality with three score cards, the search result preview and the first findability findings with "Fix this" and "Suggest a description" buttons](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/backend-module-report.png)
+
+*The full report under Content → Page Quality.*
+
+![Three meta description suggestions from the language model, each with its character count and a copy button, plus a link to the meta description field](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/ai-meta-description-suggestions.png)
+
+*Meta description suggestions from a self-hosted language model. Each one is checked against the recommended length; nothing is saved automatically.*
+
+![Console output of pagequality:analyse for 23 page versions on 13 pages: tables of the page versions with the most problems and of the slowest ones, with scores and fetch times](https://raw.githubusercontent.com/ahobitt/typo3_pagequality/main/Documentation/Images/cli-bulk-analysis.png)
+
+*Bulk analysis on the command line, with fetch and total time per page version.*
+
 ## Requirements
 
 - TYPO3 ^14.3
