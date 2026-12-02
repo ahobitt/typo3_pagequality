@@ -27,6 +27,12 @@
         "issues": "https://github.com/ahobitt/typo3_pagequality/issues",
         "source": "https://github.com/ahobitt/typo3_pagequality"
     },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/ahobitt"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "ext-dom": "*",

@@ -924,7 +924,11 @@ GitHub-Hook eingerichtet ist.
 
 ## Support
 
-Fehlermeldungen und Pull Requests: <https://github.com/ahobitt/typo3_pagequality>
+- Fehlermeldungen und Fragen: <https://github.com/ahobitt/typo3_pagequality/issues>
+- Pull Requests sind willkommen: <https://github.com/ahobitt/typo3_pagequality>
+
+Wenn dir die Extension Arbeit abnimmt, kannst du ihre Weiterentwicklung über
+[GitHub Sponsors](https://github.com/sponsors/ahobitt) unterstützen.
 
 ## Lizenz
 

@@ -903,7 +903,11 @@ set up.
 
 ## Support
 
-Bug reports and pull requests: <https://github.com/ahobitt/typo3_pagequality>
+- Bug reports and questions: <https://github.com/ahobitt/typo3_pagequality/issues>
+- Pull requests are welcome: <https://github.com/ahobitt/typo3_pagequality>
+
+If the extension saves you time, you can support its development via
+[GitHub Sponsors](https://github.com/sponsors/ahobitt).
 
 ## License
 
