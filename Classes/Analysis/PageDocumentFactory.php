@@ -45,6 +45,7 @@ final readonly class PageDocumentFactory implements PageDocumentFactoryInterface
         private PreviewTokenService $previewTokenService,
         private PageChangeTimestampService $changeTimestampService,
         private PageUrlBuilder $pageUrlBuilder,
+        private AnalysablePageType $analysablePageType,
     ) {}
 
     /**
@@ -65,10 +66,10 @@ final readonly class PageDocumentFactory implements PageDocumentFactoryInterface
         // content of its own to assess, and a link to an external URL would
         // make this server fetch whatever address an editor typed in.
         $doktype = (int)($pageRecord['doktype'] ?? 0);
-        if (!AnalysablePageType::isAnalysable($doktype)) {
+        if (!$this->analysablePageType->isAnalysable($doktype)) {
             throw new PageNotRenderableException(
                 sprintf(
-                    'Page %d is not a standard page (page type %d). Only standard pages are analysed.',
+                    'Page %d has page type %d, which is not analysed. A custom page type that renders like a standard page can be added in the extension configuration (analysis.additionalPageTypes).',
                     $pageUid,
                     $doktype,
                 ),

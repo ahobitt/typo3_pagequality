@@ -24,8 +24,11 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
  *   ├── 4 Ordner (folder)
  *   │   └── 5 Seite im Ordner (standard)
  *   ├── 6 Externer Link (link to external URL)
- *   └── 7 Geloeschte Seite (deleted)
- *       └── 8 Unter geloeschter Seite (standard)
+ *   ├── 7 Geloeschte Seite (deleted)
+ *   │   └── 8 Unter geloeschter Seite (standard)
+ *   ├── 11 Studiengang Lehramt (custom type 50, configured)
+ *   │   └── 13 Unterseite des Studiengangs (standard)
+ *   └── 12 Eigener Seitentyp ohne Konfiguration (custom type 77, not configured)
  */
 final class PageTreeCollectorTest extends FunctionalTestCase
 {
@@ -37,6 +40,18 @@ final class PageTreeCollectorTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = ['ahobitt/pagequality'];
 
+    /**
+     * Page type 50 stands for a site's own type that renders like a standard
+     * page, such as a study programme.
+     */
+    protected array $configurationToUseInTestInstance = [
+        'EXTENSIONS' => [
+            'ue_pagequality' => [
+                'analysis' => ['additionalPageTypes' => '50'],
+            ],
+        ],
+    ];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -47,19 +62,28 @@ final class PageTreeCollectorTest extends FunctionalTestCase
     #[Test]
     public function standardPagesBelowOtherPageTypesAreCollected(): void
     {
-        self::assertEqualsCanonicalizing([1, 3, 5, 10], $this->get(PageTreeCollector::class)->collect(1, 4));
+        self::assertEqualsCanonicalizing([1, 3, 5, 10, 11, 13], $this->get(PageTreeCollector::class)->collect(1, 4));
     }
 
     #[Test]
     public function everyLevelCountsTowardsTheDepth(): void
     {
-        self::assertEqualsCanonicalizing([1, 3, 5], $this->get(PageTreeCollector::class)->collect(1, 2));
+        self::assertEqualsCanonicalizing([1, 3, 5, 11, 13], $this->get(PageTreeCollector::class)->collect(1, 2));
     }
 
     #[Test]
     public function aStartPageThatIsNoStandardPageIsSkippedButNotItsSection(): void
     {
         self::assertEqualsCanonicalizing([3, 10], $this->get(PageTreeCollector::class)->collect(2, 4));
+    }
+
+    #[Test]
+    public function aCustomPageTypeIsCollectedOnlyWhenConfigured(): void
+    {
+        $collector = $this->get(PageTreeCollector::class);
+
+        self::assertSame([11], $collector->collect(11, 0));
+        self::assertSame([], $collector->collect(12, 0));
     }
 
     #[Test]

@@ -79,6 +79,7 @@ ue_pagequality*.
 | Key | Meaning |
 |---|---|
 | `analysis.requestTimeout` | Timeout when fetching the page to be checked |
+| `analysis.additionalPageTypes` | Custom page types (doktype numbers, comma-separated) that render like a standard page, e.g. `50` — see below |
 | `ai.enabled` | Master switch. Off = no request ever leaves TYPO3 |
 | `ai.baseUrl` | e.g. `https://ollama.example.org` (without `/v1` or `/api`) |
 | `ai.textModel` | Model identifier |
@@ -635,11 +636,22 @@ redirect record or a page; following it anywhere would let them make the web
 server fetch an address of their choice, including one inside its own network,
 and read parts of the answer in the report.
 
-**Only standard pages are analysed.** Shortcuts, mount points and links to
-external URLs answer with a redirect, folders and spacers render nothing of
-their own. The page module panel does not appear on them, and the page tree
-walk of both commands descends through them without collecting them — so a
-section below a shortcut or a folder is still covered.
+**Which page types are analysed.** Standard pages always. A site's own page
+types that render like a standard page — a study programme, a blog post — are
+added in the extension configuration under `analysis.additionalPageTypes`, as
+comma-separated doktype numbers. Shortcuts, mount points and links to external
+URLs answer with a redirect, folders and spacers render nothing of their own;
+these are never analysed, whatever the setting says. The page module panel
+does not appear on them, and the page tree walk of both commands descends
+through them without collecting them — so a section below a shortcut or a
+folder is still covered.
+
+The doktype of a page type is in the site package's page type registration,
+or in the database:
+
+```sql
+SELECT doktype, COUNT(*) FROM pages WHERE deleted = 0 GROUP BY doktype;
+```
 
 **The URL is built with a preview-capable router context.** The router loads
 the page record to build the slug — with an ordinary frontend context it cannot

@@ -67,6 +67,7 @@ final class AddQualityPanelToPageModule implements LoggerAwareInterface
         private readonly SiteFinder $siteFinder,
         private readonly ConnectionPool $connectionPool,
         private readonly PerformanceLoader $performanceLoader,
+        private readonly AnalysablePageType $analysablePageType,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -113,7 +114,7 @@ final class AddQualityPanelToPageModule implements LoggerAwareInterface
 
         // Folders, shortcuts, links and the like are never analysed, so a
         // panel offering to do it would only lead to an error message.
-        if (!AnalysablePageType::isAnalysable($this->fetchDoktype($target['pageUid']))) {
+        if (!$this->analysablePageType->isAnalysable($this->fetchDoktype($target['pageUid']))) {
             return null;
         }
 

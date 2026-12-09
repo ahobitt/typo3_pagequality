@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Ahobitt\PageQuality\Tests\Unit\Analysis;
 
-use Ahobitt\PageQuality\Analysis\AnalysablePageType;
 use Ahobitt\PageQuality\Analysis\RedirectTargetPolicy;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -16,7 +15,8 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
  * The regression: an editor creates a page of type "link to external URL"
  * pointing into the server's own network and clicks "Analyse again". TYPO3
  * answers with a redirect, the analysis followed it, and the report showed
- * title, description and headings of the internal address.
+ * title, description and headings of the internal address. Which page types
+ * are fetched at all is covered by AnalysablePageTypeTest.
  */
 final class RedirectTargetPolicyTest extends UnitTestCase
 {
@@ -60,27 +60,5 @@ final class RedirectTargetPolicyTest extends UnitTestCase
     public function withoutAnyBaseNothingIsAllowed(): void
     {
         self::assertFalse((new RedirectTargetPolicy([]))->allows('https://www.example.org/'));
-    }
-
-    /**
-     * @return array<string, array{0: int, 1: bool}>
-     */
-    public static function pageTypeProvider(): array
-    {
-        return [
-            'standard page' => [1, true],
-            'link to external URL' => [3, false],
-            'shortcut' => [4, false],
-            'mount point' => [7, false],
-            'spacer' => [199, false],
-            'folder' => [254, false],
-        ];
-    }
-
-    #[Test]
-    #[DataProvider('pageTypeProvider')]
-    public function onlyStandardPagesAreAnalysed(int $doktype, bool $expected): void
-    {
-        self::assertSame($expected, AnalysablePageType::isAnalysable($doktype));
     }
 }

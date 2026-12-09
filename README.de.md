@@ -79,6 +79,7 @@ ue_pagequality*.
 | Schlüssel | Bedeutung |
 |---|---|
 | `analysis.requestTimeout` | Timeout beim Abruf der zu prüfenden Seite |
+| `analysis.additionalPageTypes` | Eigene Seitentypen (doktype-Nummern, durch Komma getrennt), die wie eine Standardseite rendern, z. B. `50` — siehe unten |
 | `ai.enabled` | Hauptschalter. Aus = es verlässt keine Anfrage TYPO3 |
 | `ai.baseUrl` | z. B. `https://ollama.example.org` (ohne `/v1` oder `/api`) |
 | `ai.textModel` | Modellbezeichner |
@@ -645,12 +646,23 @@ Redirect-Datensatz oder eine Seite bearbeitet; ihm überallhin zu folgen, ließe
 ihn den Webserver eine beliebige Adresse abrufen lassen, auch im eigenen Netz,
 und Teile der Antwort im Bericht lesen.
 
-**Geprüft werden nur Standardseiten.** Verweise, Mount Points und Links auf
-externe URLs antworten mit einem Redirect, Ordner und Abstandhalter rendern
-nichts Eigenes. Das Panel im Seitenmodul erscheint dort nicht, und der
-Seitenbaum-Durchlauf beider Befehle steigt durch sie hindurch, ohne sie selbst zu
-erfassen — ein Bereich unter einem Verweis oder Ordner wird also trotzdem
-geprüft.
+**Welche Seitentypen geprüft werden.** Standardseiten immer. Eigene
+Seitentypen einer Site, die wie eine Standardseite rendern — ein Studiengang,
+ein Blogbeitrag — werden in der Extension-Konfiguration unter
+`analysis.additionalPageTypes` ergänzt, als doktype-Nummern durch Komma
+getrennt. Verweise, Mount Points und Links auf externe URLs antworten mit einem
+Redirect, Ordner und Abstandhalter rendern nichts Eigenes; sie werden nie
+geprüft, egal was eingetragen ist. Das Panel im Seitenmodul erscheint dort
+nicht, und der Seitenbaum-Durchlauf beider Befehle steigt durch sie hindurch,
+ohne sie selbst zu erfassen — ein Bereich unter einem Verweis oder Ordner wird
+also trotzdem geprüft.
+
+Die doktype-Nummer eines Seitentyps steht in der Registrierung des
+Seitentyps im Sitepackage, oder in der Datenbank:
+
+```sql
+SELECT doktype, COUNT(*) FROM pages WHERE deleted = 0 GROUP BY doktype;
+```
 
 **Die URL wird mit einem vorschautauglichen Router-Context erzeugt.** Der Router
 lädt den Seitendatensatz, um den Slug zu bilden — mit gewöhnlichem

@@ -10,3 +10,6 @@
 ,8,7,"Unter geloeschter Seite",1,0,0,0,1
 ,9,2,"Degree programmes",1,0,1,3,1
 ,10,3,"Lehramt",1,0,0,0,1
+,11,1,"Studiengang Lehramt",50,0,0,0,5
+,12,1,"Eigener Seitentyp ohne Konfiguration",77,0,0,0,6
+,13,11,"Unterseite des Studiengangs",1,0,0,0,1

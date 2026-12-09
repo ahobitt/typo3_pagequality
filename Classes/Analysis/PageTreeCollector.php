@@ -16,14 +16,17 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * exactly the same pages. The traversal used to live privately inside one
  * command; a second copy would sooner or later have drifted apart.
  *
- * The walk descends through every page type, but only standard pages are
- * collected. An earlier version descended through standard pages only, so a
- * whole section below a shortcut ("first subpage" - a common menu item), a
- * folder or a spacer silently never got a report.
+ * The walk descends through every page type, but only analysable ones are
+ * collected (see AnalysablePageType). An earlier version descended through
+ * standard pages only, so a whole section below a shortcut ("first subpage" -
+ * a common menu item), a folder or a spacer silently never got a report.
  */
 final readonly class PageTreeCollector
 {
-    public function __construct(private ConnectionPool $connectionPool) {}
+    public function __construct(
+        private ConnectionPool $connectionPool,
+        private AnalysablePageType $analysablePageType,
+    ) {}
 
     /**
      * Default language uids of the analysable pages from the start page down
@@ -37,12 +40,15 @@ final readonly class PageTreeCollector
             return [];
         }
 
+        // Read once per walk rather than once per page.
+        $analysable = $this->analysablePageType->getAnalysablePageTypes();
+
         $collected = [];
         $currentLevel = $this->findPages('uid', [$startPage]);
 
         for ($level = 0; $level <= $depth && $currentLevel !== []; ++$level) {
             foreach ($currentLevel as $uid => $doktype) {
-                if (AnalysablePageType::isAnalysable($doktype)) {
+                if (in_array($doktype, $analysable, true)) {
                     $collected[] = $uid;
                 }
             }

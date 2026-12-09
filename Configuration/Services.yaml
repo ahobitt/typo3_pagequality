@@ -19,9 +19,8 @@ services:
       - '../Classes/Model/*'
       - '../Classes/Exception/*'
       - '../Classes/Analytics/Model/*'
-      # Value object and static rule, built where needed rather than injected.
+      # Value object, built where needed rather than injected.
       - '../Classes/Analysis/RedirectTargetPolicy.php'
-      - '../Classes/Analysis/AnalysablePageType.php'
 
   # All tagged checks are handed to the analyzer. Adding a check means adding a
   # class implementing CheckInterface - no configuration change required.

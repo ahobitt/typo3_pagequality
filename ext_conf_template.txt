@@ -1,6 +1,9 @@
 # cat=analysis; type=int+; label=HTTP timeout in seconds when rendering a page for analysis
 analysis.requestTimeout = 15
 
+# cat=analysis; type=string; label=Additional page types: Comma-separated numbers of custom page types (doktype) that render like a standard page, e.g. 50 for a study programme page. Standard pages are always analysed; links, shortcuts, mount points, spacers and folders never
+analysis.additionalPageTypes =
+
 # cat=ai/enable/010; type=boolean; label=Enable AI suggestions: Master switch. When disabled, no request ever leaves TYPO3.
 ai.enabled = 0
 
